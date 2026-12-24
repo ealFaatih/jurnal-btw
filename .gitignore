@@ -1,0 +1,77 @@
+# Dependencies and generated Expo files
+node_modules/
+.expo/
+.expo-shared/
+dist/
+web-build/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+.npmrc
+.netrc
+credentials/
+secrets/
+credentials.json
+credentials.*.json
+service-account*.json
+*-service-account*.json
+google-services.json
+GoogleService-Info.plist
+local.properties
+keystore.properties
+
+# Signing keys and certificates
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.pk8
+*.cer
+*.crt
+*.der
+*.mobileprovision
+*.provisionprofile
+id_rsa
+id_ed25519
+
+# Personal data, database files and SQLite sidecars
+private/
+personal-data/
+local-data/
+user-data/
+screenshots/
+*.db
+*.db-*
+*.db3
+*.db3-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Backups and exports
+backup/
+backups/
+export/
+exports/
+*.bak
+*.backup
+*backup*.json
+*export*.json
+
+# Local build and editor artifacts
+*.apk
+*.aab
+*.ipa
+.gradle/
+.DS_Store
+Thumbs.db

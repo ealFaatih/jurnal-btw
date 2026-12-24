@@ -1,0 +1,26 @@
+# Development Roadmap — Jurnal Btw
+Revision 3
+
+| Phase | Pekerjaan | Syarat selesai |
+|---|---|---|
+| 1 | Environment Setup | VS Code/Codex, Node/NPM, Git/GitHub, Expo Go, EAS tersedia (dilaporkan selesai). |
+| 2 | Project Planning | Delapan dokumen konsisten dan usulan teknis Revision 3 disetujui. |
+| 3 | Project Initialization | Siapkan baseline perencanaan di Git lokal pada branch `main` dan di repository GitHub Public setelah persetujuan. Setelah baseline, inisialisasi Expo TypeScript dengan Expo Router tanpa menimpa dokumentasi, verifikasi kompatibilitas paket dan jalankan uji awal di Expo Go Android. |
+| 4 | UI/UX Development | Navigasi, local profile UI, theme tokens, localization, layar Today/Journal/Finance/Statistics/Settings; mock data fiktif terisolasi. |
+| 5 | Database Implementation | SQLite services, migration, profile/settings persistence, constraints dan test. |
+| 6 | Daily Routine Management | CRUD, recurring harian/hari tertentu, checklist/history, rollover dan idempotence. |
+| 7 | Journal & Idea Notes | CRUD catatan, tanggal kejadian dan timestamp pencatatan. |
+| 8 | Streak & Statistics | Daily/activity streak, progress, longest/current, calendar history. |
+| 9 | Financial Tracker | CRUD expense/categories, laporan empat periode, grafik dan tes boundary/totals. |
+| 10 | Privacy, Notifications & Backup | Local reminders, permission handling, backup/restore seluruh modul; App Lock opsional jika disetujui. |
+| 11 | Testing & Debugging | Regression, offline/restart, migration, tanggal, money, dua bahasa/tema, restore, native reminder dan device testing. |
+| 12 | Build APK | EAS preview APK bila kuota gratis tersedia atau Android local build; install dan uji upgrade di HP; rilis file hanya setelah verifikasi. |
+
+## Workflow setiap milestone
+Diskusi kebutuhan → persetujuan → implementasi kecil oleh Codex → test → review diff & rahasia → update TASKS/CHANGELOG → commit deskriptif → push setelah persetujuan. Jangan lanjut fase tanpa verifikasi. Jangan force push.
+
+Gunakan Expo Go untuk iterasi awal; native feature tertentu harus diuji melalui development build/standalone APK. Pastikan versi paket kompatibel saat setup. Target biaya tambahan Rp0; cek kuota EAS dan konfigurasi saat build, jangan beralih paket berbayar tanpa izin. Local Android build adalah fallback yang tetap menggunakan stack yang sama.
+
+Target baseline GitHub adalah `ealFaatih/jurnal-btw` dengan visibilitas Public. Commit awal, pembuatan repository GitHub, dan push memerlukan persetujuan pengguna.
+
+Pemilik proyek akan membuat logo sendiri menggunakan Figma. Package ID, signing key, dan strategi update perlu ditetapkan sebelum rilis. Simpan signing key di luar repository publik.
