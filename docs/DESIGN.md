@@ -1,5 +1,5 @@
 # UI/UX Design — Jurnal Btw
-Revision 3 | Minimalist & Modern
+Minimalist & Modern
 
 ## Identitas visual
 | Token | Value | Penggunaan |
@@ -13,7 +13,19 @@ Revision 3 | Minimalist & Modern
 | Text on accent | #16321C | Teks di atas hijau terang |
 | Text on primary | #FFFFFF | Teks di atas biru |
 
-Gunakan theme tokens terpusat dan utamakan teks serta ikon berkontras tinggi pada kedua tema. Gunakan label atau ikon untuk memperjelas status selain warna. Uji keterbacaan, ukuran tap target, dan teks Indonesia/English yang lebih panjang. Pemilik proyek akan membuat logo sendiri menggunakan Figma. Ikon dan font belum dipilih.
+Pemilik proyek akan membuat logo sendiri menggunakan Figma. Uji keterbacaan, ukuran target sentuh, dan label panjang dalam bahasa Indonesia dan Inggris pada perangkat Android.
+
+### Penerapan Phase 4.1
+
+Gunakan token di `src/theme.ts`. Tema mengikuti pengaturan Android. Bilah navigasi memakai warna surface. Ikon aktif tampil di atas warna accent dengan label tebal. Label aktif menggunakan primary di tema terang dan accent di tema gelap.
+
+| Token | Light | Dark |
+|---|---|---|
+| Teks utama | #163042 | #F2F7FA |
+| Teks sekunder dan tab inaktif | #526575 | #B7C8D4 |
+| Garis pemisah | #DAE3EB | #354654 |
+
+Skala spacing terdiri dari 4, 8, 16, 24, 32 dan 48 dp. Radius tersedia dalam ukuran 8, 16, 24 dp dan bentuk kapsul. Tipografi memakai font sistem dengan ukuran dasar 32 sp untuk judul, 19 sp untuk nama aplikasi, 16 sp untuk isi dan 12 sp untuk label tab. Ikon garis dan ilustrasi memakai SVG lokal. Font dan ikon ini merupakan pilihan awal untuk uji perangkat.
 
 ## Navigasi
 Pertahankan lima bottom tabs agar tidak terlalu ramai:
@@ -26,6 +38,8 @@ Pertahankan lima bottom tabs agar tidak terlalu ramai:
 | settings | Pengaturan | Settings | Nama, tema, bahasa, pengingat, backup/restore |
 
 Calendar History tersedia melalui Statistics dan pintasan tanggal Today. Tab Finance khusus mencatat dan merangkum pengeluaran.
+
+Pada Phase 4.1, `today` menggunakan rute awal `/` di `src/app/index.tsx`. Tab lain memakai rute sesuai ID, termasuk `/insights` untuk Statistics. Setiap layar memakai `TabScreen` dengan judul dan deskripsi dari `src/i18n/tabs.ts`. Bahasa utama perangkat memilih label id atau en dengan fallback en. Layar mengikuti safe area dan menyediakan scroll ketika ruang terbatas.
 
 ## Flow utama
 - Onboarding: nama lokal, pilihan bahasa/tema → Today. Jelaskan bahwa data berada di perangkat.

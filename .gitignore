@@ -6,6 +6,7 @@ dist/
 web-build/
 coverage/
 *.tsbuildinfo
+.eslintcache
 *.log
 
 # Environment and credentials
@@ -20,12 +21,16 @@ credentials/
 secrets/
 credentials.json
 credentials.*.json
+secrets.json
+secrets.*.json
+*-credentials.json
 service-account*.json
 *-service-account*.json
 google-services.json
 GoogleService-Info.plist
 local.properties
 keystore.properties
+signing.properties
 
 # Signing keys and certificates
 *.jks
@@ -50,6 +55,7 @@ personal-data/
 local-data/
 user-data/
 screenshots/
+*.hprof
 *.db
 *.db-*
 *.db3
@@ -68,11 +74,17 @@ exports/
 *.backup
 *backup*.json
 *export*.json
+*backup*.zip
+*export*.zip
 
 # Local build and editor artifacts
 *.apk
 *.aab
+*.apks
 *.ipa
+*.jsbundle
+*.bundle.map
+/build/
 .gradle/
 .DS_Store
 Thumbs.db

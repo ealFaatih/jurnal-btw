@@ -1,5 +1,5 @@
 # Database Design — Jurnal Btw
-Revision 3 | Rancangan SQLite (belum migration yang dijalankan)
+Rancangan SQLite (belum migration yang dijalankan)
 
 ## Prinsip
 Gunakan Expo SQLite; foreign keys aktif, parameterized queries, transaksi, migrations berversi. Pisahkan UI, business logic dan data access. Tanggal kalender lokal disimpan sebagai TEXT ISO YYYY-MM-DD; timestamp sebagai UTC ISO 8601. Jangan membentuk tanggal lokal dengan memotong timestamp UTC. Seluruh data disimpan di perangkat pengguna.

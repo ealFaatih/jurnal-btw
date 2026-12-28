@@ -2,6 +2,7 @@
   "expo": {
     "name": "Jurnal Btw",
     "slug": "jurnal-btw",
+    "userInterfaceStyle": "automatic",
     "version": "1.0.0",
     "platforms": [
       "android"
@@ -9,7 +10,8 @@
     "icon": "./assets/images/icon.png",
     "scheme": "jurnal-btw",
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-localization"
     ],
     "experiments": {
       "typedRoutes": true

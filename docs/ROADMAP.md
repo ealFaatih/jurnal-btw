@@ -1,12 +1,11 @@
 # Development Roadmap — Jurnal Btw
-Revision 3
 
 | Phase | Pekerjaan | Syarat selesai |
 |---|---|---|
 | 1 | Environment Setup | VS Code/Codex, Node/NPM, Git/GitHub, Expo Go, EAS tersedia (dilaporkan selesai). |
-| 2 | Project Planning | Delapan dokumen konsisten dan usulan teknis Revision 3 disetujui. |
+| 2 | Project Planning | Delapan dokumen konsisten dan usulan teknis Jurnal Btw disetujui. |
 | 3 | Project Initialization **(selesai)** | Baseline perencanaan tersedia di Git lokal dan GitHub Public. Fondasi Expo, TypeScript dan Expo Router mempertahankan dokumentasi. Pemeriksaan paket dan kedua uji Expo Go Android lulus. |
-| 4 | UI/UX Development | Navigasi, local profile UI, theme tokens, localization, layar Today/Journal/Finance/Statistics/Settings; mock data fiktif terisolasi. |
+| 4 | UI/UX Development | **Phase 4.1 selesai.** Tema, lima tab dan kerangka layar lulus uji perangkat. Pekerjaan berikutnya mencakup UI profil lokal, pilihan bahasa dan tema, serta data uji fiktif terisolasi. |
 | 5 | Database Implementation | SQLite services, migration, profile/settings persistence, constraints dan test. |
 | 6 | Daily Routine Management | CRUD, recurring harian/hari tertentu, checklist/history, rollover dan idempotence. |
 | 7 | Journal & Idea Notes | CRUD catatan, tanggal kejadian dan timestamp pencatatan. |
@@ -21,6 +20,10 @@ Diskusi kebutuhan → persetujuan → implementasi kecil oleh Codex → test →
 
 Gunakan Expo Go untuk iterasi awal; native feature tertentu harus diuji melalui development build/standalone APK. Pastikan versi paket kompatibel saat setup. Target biaya tambahan Rp0; cek kuota EAS dan konfigurasi saat build, jangan beralih paket berbayar tanpa izin. Local Android build adalah fallback yang tetap menggunakan stack yang sama.
 
-Baseline perencanaan tersedia di branch `main` pada repository Public `ealFaatih/jurnal-btw`. Pengguna mengonfirmasi bahwa teks **Jurnal Btw** tampil saat pertama dibuka dan setelah Reload di Expo Go pada Redmi Note 11. Phase 4 siap dimulai setelah persetujuan pengguna.
+## Phase 4.1 — Design System & Navigation (selesai)
+
+Commit `Initialize Expo project` (`4aee8dc`) menjadi baseline Phase 4.1. TypeScript, lint, dependensi, kompatibilitas SDK dan Expo Doctor lulus. Pengguna mengonfirmasi 8/8 uji Expo Go di Redmi Note 11 lulus, mencakup kelima tab, indikator aktif, Back Android, Reload, tema terang, tema gelap, ukuran teks dan rotasi layar. [Rincian uji perangkat](TASKS.md#uji-perangkat)
+
+Phase 4.2 menunggu persetujuan pengguna.
 
 Pemilik proyek akan membuat logo sendiri menggunakan Figma. Package ID, signing key, dan strategi update perlu ditetapkan sebelum rilis. Simpan signing key di luar repository publik.

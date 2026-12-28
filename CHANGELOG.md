@@ -1,12 +1,44 @@
 # Changelog — Jurnal Btw
 
-These entries track planning and project setup.
+Target release v1.0.0
+
+## Unreleased — Phase 4.1 design system and navigation complete
+
+### Added
+- Added shared Light and Dark color, spacing, typography and radius tokens. Android appearance follows the system theme.
+- Added five Expo Router tabs with labeled icons, an active indicator, safe area handling and scrollable screen shells. The device locale selects Indonesian or English labels.
+- Installed SDK-compatible versions of Expo System UI, Expo Localization and React Native SVG. Icons and illustrations are local assets.
+
+### Changed
+- Standardized project documentation on the Jurnal Btw name and retained the release target and planning decisions.
+- Extended ignore rules for credentials, local backups, diagnostic files and generated bundles.
+
+### Verification
+- Verified the `Initialize Expo project` baseline (`4aee8dc`) on local and remote `main`.
+- Passed TypeScript, lint, dependency tree and Expo SDK compatibility checks. Expo Doctor passed 20/20 checks.
+- Local Metro served the Expo Go Android manifest and development bundle with HTTP 200. The bundle included all five tab titles in both languages.
+- Checked 120 screen compositions with simulated React Native hooks and layout inputs. Verified text contrast against the theme tokens and tested 54 ignored paths.
+- Re-ran TypeScript, lint, `npm ls --all`, `npx expo install --check` and Expo Doctor (20/20). All checks passed.
+
+### Android device tests
+The project owner confirmed all eight tests passed in Expo Go on a Redmi Note 11 and approved the Phase 4.1 commit and push.
+
+| Test | Result |
+|---|---|
+| Navigation across all five tabs | Pass |
+| Active tab indicator | Pass |
+| Android Back | Pass |
+| Reload | Pass |
+| Light Mode | Pass |
+| Dark Mode | Pass |
+| Text size | Pass |
+| Screen rotation | Pass |
 
 ## Unreleased — Phase 3 project initialization complete
 
 ### Planning baseline
 - Verified `Add initial project planning` (`2e2acf7`) on local `main`, `origin/main`, and the public GitHub repository `ealFaatih/jurnal-btw`.
-- Recorded approval of the Revision 3 proposals, including expense-only tracking, positive integer IDR amounts, Monday–Sunday weeks, editable categories, category charts, five navigation tabs, theme tokens, routine history, and local backup handling.
+- Recorded approval of the Jurnal Btw proposals, including expense-only tracking, positive integer IDR amounts, Monday–Sunday weeks, editable categories, category charts, five navigation tabs, theme tokens, routine history, and local backup handling.
 - Recorded the owner’s plan to create the final logo in Figma and added Git ignore rules for personal data, databases, backups, dependencies, credentials and signing keys.
 
 ### Android foundation
@@ -28,10 +60,10 @@ The project owner confirmed both tests in Expo Go on a Redmi Note 11 and reporte
 | Android First Launch Test | Pass | The screen displayed **Jurnal Btw** on first launch. |
 | Reload Test | Pass | The screen still displayed **Jurnal Btw** after Reload. |
 
-## Unreleased — Planning Revision 3 (2026-12-23)
+## Jurnal Btw planning (2026-12-23)
 
 ### Changed
-- Renamed wacana btw to Jurnal Btw; proposed folder/repository slug is jurnal-btw and APK filename is jurnal-btw.apk.
+- Adopted the name Jurnal Btw and proposed `jurnal-btw` for the repository and `jurnal-btw.apk` for distribution.
 - Updated all eight planning documents. README is bilingual; AGENTS and CHANGELOG are English; planning files are Indonesian with English technical terms.
 - Set agreed brand colors #1B6B93 and #A2FF86 with light/dark theme guidance.
 - Clarified journal event date, creation timestamp and last-edit timestamp.
@@ -51,6 +83,6 @@ The project owner confirmed both tests in Expo Go on a Redmi Note 11 and reporte
 ### Status
 Documentation revised for user review. No application implementation, repository changes, build, test run, or release is performed by this documentation revision. Proposed defaults are identified in the relevant documents.
 
-## Earlier planning (wacana btw)
+## Earlier planning
 - Initial product requirements, architecture, database proposal, design and roadmap.
-- Planning discussions clarified model usage, journal dates and brand colors before Revision 3.
+- Planning discussions clarified model usage, journal dates and brand colors.

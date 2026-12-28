@@ -1,5 +1,5 @@
 # Product Requirements Document — Jurnal Btw
-Revision 3 | Target v1.0.0
+Target v1.0.0
 
 ## 1. Tujuan dan batasan
 Aplikasi Android untuk mengelola kegiatan rutin, jurnal pribadi, dan pengeluaran. Penggunaan offline-first dengan profil nama lokal, tanpa login akun online, server, hosting atau domain. APK dapat dibagikan langsung kepada teman; instalasi terpisah memiliki data independen. Repository GitHub Public hanya menyimpan source code, dokumentasi, dan data uji fiktif. Target biaya tambahan Rp0; tidak ada publikasi Play Store wajib.
