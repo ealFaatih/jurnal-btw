@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Jurnal Btw",
+    "slug": "jurnal-btw",
+    "version": "1.0.0",
+    "platforms": [
+      "android"
+    ],
+    "icon": "./assets/images/icon.png",
+    "scheme": "jurnal-btw",
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

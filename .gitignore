@@ -29,6 +29,7 @@ keystore.properties
 
 # Signing keys and certificates
 *.jks
+*.p8
 *.keystore
 *.p12
 *.pfx
@@ -75,3 +76,15 @@ exports/
 .gradle/
 .DS_Store
 Thumbs.db
+
+# Expo, Metro and generated native projects
+expo-env.d.ts
+/android/
+/ios/
+.kotlin/
+.metro-health-check*
+*.orig.*
+.env*.local
+npm-debug.*
+yarn-debug.*
+yarn-error.*

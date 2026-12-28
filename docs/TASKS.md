@@ -11,14 +11,23 @@ Status di sini mencatat keputusan pengguna dan progres yang telah diverifikasi. 
 - [x] Tinjau Revision 3 dan catat persetujuan atas seluruh usulan teknis.
 - [x] Catat rencana logo. Pemilik proyek akan membuatnya sendiri menggunakan Figma.
 
-## Phase 3–5
+## Phase 3 — Project Initialization (selesai)
 - [x] Periksa workspace dan status Git. Workspace awal berisi delapan dokumen perencanaan.
 - [x] Buat `.gitignore` awal dan inisialisasi Git lokal pada branch `main`.
-- [x] Verifikasi akun aktif GitHub CLI `ealFaatih` dan cek target repository. GitHub CLI tidak menemukan `ealFaatih/jurnal-btw`.
-- [ ] Setelah peninjauan dan persetujuan pengguna, buat commit baseline `Add initial project planning`, buat repository GitHub Public `ealFaatih/jurnal-btw`, lalu push branch `main`.
-- [ ] Inisialisasi/validasi proyek Expo TypeScript + Expo Router dan compatibility paket.
-- [ ] Tinjau ulang `.gitignore` setelah inisialisasi Expo dan periksa source code sebelum staging.
-- [ ] Uji aplikasi awal di Expo Go Android.
+- [x] Verifikasi baseline `Add initial project planning` (`2e2acf7`) di `main`, `origin/main`, dan GitHub Public `ealFaatih/jurnal-btw`.
+- [x] Ekstrak template Expo SDK 58 di folder sementara, salin file secara selektif dan periksa integritas delapan dokumen.
+- [x] Siapkan TypeScript, Expo Router, nama Jurnal Btw, slug `jurnal-btw` dan ikon sementara.
+- [x] Perluas `.gitignore` dan uji 21 contoh jalur lokal dengan `git check-ignore`.
+- [x] Periksa dependensi, TypeScript, lint, dan Expo Doctor.
+- [x] Verifikasi manifest dan bundle Android melalui Metro dalam mode Expo Go.
+- [x] Android First Launch Test di Redmi Note 11 melalui Expo Go. Teks **Jurnal Btw** muncul saat aplikasi pertama dibuka.
+- [x] Reload Test pada perangkat yang sama. Teks **Jurnal Btw** tetap muncul setelah Reload.
+- [x] Tinjau perubahan fondasi Expo dan catat persetujuan pengguna untuk commit `Initialize Expo project` serta push ke `origin/main`.
+
+Pengguna mengonfirmasi kedua uji perangkat lulus tanpa error yang dilaporkan. Versi Android dan Expo Go belum diketahui.
+
+## Phase 4–5
+
 - [ ] Buat navigasi, onboarding dan screen shell; tema #1B6B93/#A2FF86; id/en.
 - [ ] Implementasikan SQLite migrations, profile/settings, typed data access dan test.
 
