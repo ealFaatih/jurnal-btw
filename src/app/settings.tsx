@@ -1,12 +1,15 @@
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import Svg, { Path } from 'react-native-svg';
 
+import { PreferenceGroup } from '@/components/PreferenceGroup';
 import { Screen } from '@/components/Screen';
 import { TabIllustration } from '@/components/TabIllustration';
-import { useTabCopy } from '@/i18n/tabs';
+import { languages } from '@/i18n/language';
+import { useLanguagePreferenceStore } from '@/preferences/language';
 import { themePreferences, type ThemePreference } from '@/preferences/theme';
 import { useAppTheme } from '@/providers/AppThemeProvider';
-import { radius, spacing, typography } from '@/theme';
+import { spacing, typography } from '@/theme';
 
 const icons: Record<ThemePreference, string> = {
   light: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z',
@@ -16,7 +19,8 @@ const icons: Record<ThemePreference, string> = {
 
 export default function SettingsScreen() {
   const { palette, preference, setPreference } = useAppTheme();
-  const { title, appearance, options, description } = useTabCopy().settings;
+  const { t } = useTranslation();
+  const { language, setLanguage } = useLanguagePreferenceStore();
   const { width, fontScale } = useWindowDimensions();
   const compact = width < 360 || fontScale > 1.2;
 
@@ -25,59 +29,40 @@ export default function SettingsScreen() {
       <View style={styles.content}>
         <View style={[styles.heading, compact && styles.stacked]}>
           <Text accessibilityRole="header" style={[styles.title, { color: palette.text }]}>
-            {title}
+            {t('tabs.settings.title')}
           </Text>
           <View style={styles.artwork} aria-hidden>
             <TabIllustration tab="settings" />
           </View>
         </View>
-        <Text accessibilityRole="header" style={[typography.section, { color: palette.text }]}>
-          {appearance}
-        </Text>
-        <View
-          accessibilityRole="radiogroup"
-          accessibilityLabel={appearance}
-          style={[styles.group, { backgroundColor: palette.surface, borderColor: palette.border }]}>
-          {themePreferences.map((mode) => {
-            const selected = preference === mode;
-            const color = selected ? palette.active : palette.secondaryText;
-            return (
-              <Pressable
-                key={mode}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: selected }}
-                accessibilityLabel={options[mode]}
-                onPress={() => setPreference(mode)}
-                style={({ pressed }) => [
-                  styles.row,
-                  { backgroundColor: selected || pressed ? palette.selectedSurface : palette.surface },
-                ]}>
-                <Svg width={24} height={24} viewBox="0 0 24 24" aria-hidden>
-                  <Path
-                    d={icons[mode]}
-                    stroke={color}
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    fill="none"
-                  />
-                </Svg>
-                <Text
-                  style={[
-                    styles.label,
-                    { color: selected ? palette.active : palette.text },
-                    selected && styles.bold,
-                  ]}>
-                  {options[mode]}
-                </Text>
-                <View style={[styles.radio, { borderColor: color }]} aria-hidden>
-                  {selected && <View style={[styles.dot, { backgroundColor: color }]} />}
-                </View>
-              </Pressable>
-            );
-          })}
-        </View>
-        <Text style={[typography.caption, { color: palette.secondaryText }]}>{description}</Text>
+        <PreferenceGroup
+          title={t('settings.language.title')}
+          description={t('settings.language.description')}
+          options={languages}
+          selected={language}
+          onSelect={setLanguage}
+          labelFor={(code) => t(`settings.language.options.${code}`)}
+        />
+        <PreferenceGroup
+          title={t('settings.appearance.title')}
+          description={t('settings.appearance.description')}
+          options={themePreferences}
+          selected={preference}
+          onSelect={setPreference}
+          labelFor={(mode) => t(`settings.appearance.options.${mode}`)}
+          renderIcon={(mode, color) => (
+            <Svg width={24} height={24} viewBox="0 0 24 24" aria-hidden>
+              <Path
+                d={icons[mode]}
+                stroke={color}
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              />
+            </Svg>
+          )}
+        />
       </View>
     </Screen>
   );
@@ -101,23 +86,4 @@ const styles = StyleSheet.create({
   stacked: { flexDirection: 'column-reverse', alignItems: 'flex-start' },
   title: { ...typography.title, flexShrink: 1 },
   artwork: { width: 112, aspectRatio: 280 / 196 },
-  group: { borderRadius: radius.md, borderWidth: 1, overflow: 'hidden' },
-  row: {
-    minHeight: 64,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    padding: spacing.md,
-  },
-  label: { ...typography.body, flex: 1 },
-  bold: { fontWeight: '700' },
-  radio: {
-    width: 22,
-    height: 22,
-    borderRadius: radius.pill,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dot: { width: 12, height: 12, borderRadius: radius.pill },
 });

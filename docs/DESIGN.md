@@ -52,7 +52,17 @@ Pertahankan lima bottom tabs agar tidak terlalu ramai:
 
 Calendar History tersedia melalui Statistics dan pintasan tanggal Today. Tab Finance khusus mencatat dan merangkum pengeluaran.
 
-`today` menggunakan rute awal `/` di `src/app/index.tsx`. Tab lain memakai rute sesuai ID, termasuk `/insights` untuk Statistics. Komponen `Screen` mengatur safe area dan scroll untuk lima tab. Empat tab pertama memakai `TabScreen`. Settings menampilkan pilihan tema. Bahasa utama perangkat memilih label id atau en dari `src/i18n/tabs.ts` dengan fallback en.
+`today` menggunakan rute awal `/` di `src/app/index.tsx`. Tab lain memakai rute sesuai ID, termasuk `/insights` untuk Statistics. Komponen `Screen` mengatur safe area dan scroll untuk lima tab. Empat tab pertama memakai `TabScreen`. Settings menampilkan pilihan bahasa dan tema.
+
+### Phase 4.3 — Bahasa Aplikasi
+
+Buka Pengaturan → Bahasa Aplikasi (Settings → Application Language). Gunakan grup radio `PreferenceGroup` dengan pilihan **Bahasa Indonesia** dan **English**. Pertahankan nama asli kedua bahasa agar mudah ditemukan. Letakkan grup ini di atas Tampilan, gunakan target sentuh minimal 64 dp dan izinkan teks panjang membungkus.
+
+- Saat sesi dimulai, baca bahasa utama perangkat dari `expo-localization`. Gunakan `id` untuk Indonesia, `en` untuk Inggris, dan `en` jika bahasa utama kosong atau belum didukung.
+- Gunakan key yang sama di `src/i18n/id.ts` dan `src/i18n/en.ts`. i18next memuat kedua kamus dari bundle lokal. `useTranslation()` memperbarui judul, deskripsi, label tab, grup radio, pilihan tema dan label aksesibilitas langsung saat bahasa berubah.
+- Pertahankan rute, pilihan tema aktif, nama Jurnal Btw dari konfigurasi dan teks yang ditulis pengguna. Pilihan bahasa manual berlaku selama sesi. Reload penuh membaca kembali bahasa perangkat.
+- Untuk teks besar, gunakan susunan vertikal di header Pengaturan serta layar utama saat ruang horizontal terbatas. Sediakan scroll dan label tab lengkap untuk pembaca layar.
+- `useFormatters()` mengikuti bahasa terpilih. Tanggal kalender `2024-02-29` tampil sebagai **29 Februari 2024** atau **February 29, 2024**. Timestamp memakai zona waktu perangkat. Nominal uji `125000` tampil sebagai **Rp125.000** atau **IDR 125,000**, tanpa pecahan. Nilai ini hanya contoh format.
 
 ## Flow utama
 - Onboarding: nama lokal, pilihan bahasa/tema → Today. Jelaskan bahwa data berada di perangkat.

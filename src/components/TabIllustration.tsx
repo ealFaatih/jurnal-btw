@@ -1,6 +1,6 @@
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 
-import type { TabId } from '@/i18n/tabs';
+import type { TabId } from '@/i18n';
 import { useAppTheme } from '@/providers/AppThemeProvider';
 import { brand } from '@/theme';
 

@@ -29,6 +29,8 @@ Aplikasi Android untuk mengelola kegiatan rutin, jurnal pribadi, dan pengeluaran
 
 FR-01–14 dan FR-16–18 direncanakan untuk v1.0.0. FR-15 opsional. Financial Tracker khusus pengeluaran. Pemasukan, saldo, budgeting, target tabungan, integrasi bank, sinkronisasi cloud, multi-akun dan pembayaran adalah di luar lingkup.
 
+**Tahapan FR-11.** Phase 4.3 memakai kamus lokal Bahasa Indonesia dan English. Sesi baru mengikuti bahasa utama perangkat dengan cadangan bahasa Inggris. Pilihan di Pengaturan langsung memperbarui lima tab, deskripsi, label aksesibilitas dan menu tampilan. Nama Jurnal Btw dan isi yang ditulis pengguna tetap asli. Preferensi bahasa berlaku selama sesi. Pemulihan pilihan bahasa dan tema melalui SQLite dijadwalkan pada Phase 5.
+
 **Tahapan FR-12.** Pada Phase 4.2, pengguna memilih Mode Terang, Mode Gelap atau Ikuti Sistem. Pilihan awal Ikuti Sistem merespons perubahan tema perangkat. Pilihan manual tetap berlaku selama sesi. Phase 5 mencakup penyimpanan dan pemulihan preferensi melalui SQLite untuk memenuhi kriteria aplikasi setelah restart.
 
 ## 3. Aturan bisnis

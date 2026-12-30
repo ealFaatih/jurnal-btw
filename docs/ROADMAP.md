@@ -5,8 +5,8 @@
 | 1 | Environment Setup | VS Code/Codex, Node/NPM, Git/GitHub, Expo Go, EAS tersedia (dilaporkan selesai). |
 | 2 | Project Planning | Delapan dokumen konsisten dan usulan teknis Jurnal Btw disetujui. |
 | 3 | Project Initialization **(selesai)** | Baseline perencanaan tersedia di Git lokal dan GitHub Public. Fondasi Expo, TypeScript dan Expo Router mempertahankan dokumentasi. Pemeriksaan paket dan kedua uji Expo Go Android lulus. |
-| 4 | UI/UX Development | **Phase 4.1 dan 4.2 selesai.** Sisa pekerjaan mencakup UI profil lokal, pilihan bahasa serta data uji fiktif terisolasi. |
-| 5 | Database Implementation | SQLite services, migration, penyimpanan profil dan pengaturan termasuk pemulihan preferensi tema setelah restart, constraints dan test. |
+| 4 | UI/UX Development | **Phase 4.1 hingga 4.3 selesai.** Sisa pekerjaan mencakup UI profil lokal serta data uji fiktif terisolasi. |
+| 5 | Database Implementation | SQLite services, migration, penyimpanan profil dan pengaturan termasuk pemulihan preferensi bahasa dan tema setelah restart, constraints dan test. |
 | 6 | Daily Routine Management | CRUD, recurring harian/hari tertentu, checklist/history, rollover dan idempotence. |
 | 7 | Journal & Idea Notes | CRUD catatan, tanggal kejadian dan timestamp pencatatan. |
 | 8 | Streak & Statistics | Daily/activity streak, progress, longest/current, calendar history. |
@@ -30,7 +30,11 @@ Baseline `Add design system and navigation` (`441fb9b`). Pengguna dapat memilih 
 
 Pengguna mengonfirmasi **10/10 uji Expo Go pada Redmi Note 11 lulus** dan menyetujui commit serta push. Pemeriksaan lokal TypeScript, lint, dependensi dan kompatibilitas SDK lulus. Expo Doctor lulus 20/20 pemeriksaan. [Rincian pengujian tema](TASKS.md#uji-tema-android)
 
-Phase 4.3 menunggu persetujuan pengguna.
+## Phase 4.3 — Bilingual Localization (selesai)
+
+Baseline `Implement light and dark themes` (`c0f4290`). Kedua kamus tersedia secara offline melalui Pengaturan → Bahasa Aplikasi. Tema tetap aktif saat bahasa berubah. Helper tanggal dan rupiah siap digunakan oleh layar fitur. Penyimpanan permanen preferensi bahasa dan tema melalui SQLite dijadwalkan pada Phase 5.
+
+Pemeriksaan lokal dan simulasi navigasi lulus. Pemilik proyek mengonfirmasi [12/12 pengujian Android lulus](TASKS.md#uji-bahasa-android) melalui Expo Go pada Redmi Note 11. Phase 4.4 menunggu persetujuan pengguna.
 
 ## Persiapan rilis
 

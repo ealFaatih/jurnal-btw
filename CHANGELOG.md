@@ -2,6 +2,40 @@
 
 Target release v1.0.0
 
+## Unreleased — Phase 4.3 bilingual localization complete
+
+### Added
+- Bundled separate Indonesian and English dictionaries with i18next and react-i18next. Expo Localization supplies the primary device language on initial load. Unsupported or missing values fall back to English.
+- Added Application Language in Settings. Selecting Bahasa Indonesia or English updates all five tabs, descriptions, theme options and accessibility labels in place. The app name and user-authored content retain their original wording.
+- Added a session-only `LanguagePreferenceStore` interface. A full reload reads the device language again. Phase 5 will persist language and appearance preferences using SQLite.
+- Added locale-aware date and integer IDR formatters. Calendar dates retain the same day across time zones.
+
+### Verification
+- Verified the Phase 4.2 baseline `c0f4290` on `main` and `origin/main`. TypeScript, lint, the npm dependency tree and Expo SDK compatibility checks passed. Expo Doctor passed 20/20 checks.
+- Four Node tests passed in each of three time zones. They cover language fallback, dictionary parity, date validation and IDR formatting.
+- A local React simulation with real i18next and Expo's TabRouter passed 175 render states, 45 live language switches and 700 back actions. Device inputs and native UI were simulated.
+- Metro returned HTTP 200 for the Expo Go manifest and Android development bundle. The bundle contained all 22 navigation, language and appearance strings across both locales.
+- Type checking, lint, dependency checks, Expo Doctor and localization tests passed again before commit. The owner approved the commit and push.
+
+### Phase 4.3 Android device tests
+
+The project owner confirmed all 12 checks passed in Expo Go on a Redmi Note 11 and reported no bugs. The last two rows record the language and theme outcomes of one Reload test.
+
+| No. | Observation | Result |
+| --- | --- | --- |
+| 1 | The app started in the phone’s language. | Pass |
+| 2 | Switching between Bahasa Indonesia and English worked. | Pass |
+| 3 | All five tabs updated immediately without a reload. | Pass |
+| 4 | The name Jurnal Btw stayed the same. | Pass |
+| 5 | Light and Dark modes continued to work. | Pass |
+| 6 | Android Back worked. | Pass |
+| 7 | Large text and scrolling worked. | Pass |
+| 8 | Rotation and safe areas worked. | Pass |
+| 9 | TalkBack read the labels correctly. | Pass |
+| 10 | Language switching worked offline after the app loaded. | Pass |
+| 11 | Reload restored the device language. | Pass |
+| 12 | Reload restored the system theme. | Pass |
+
 ## Unreleased — Phase 4.2 light and dark themes complete
 
 ### Added

@@ -1,9 +1,12 @@
+import { getLocales } from 'expo-localization';
 import { Tabs } from 'expo-router/js-tabs';
+import { useState } from 'react';
 import { useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { I18nextProvider, useTranslation } from 'react-i18next';
 
 import { TabIcon, TabLabel } from '@/components/TabItem';
-import { useTabCopy, type TabId } from '@/i18n/tabs';
+import { createAppI18n, type TabId } from '@/i18n';
 import { AppThemeProvider, useAppTheme } from '@/providers/AppThemeProvider';
 import { spacing } from '@/theme';
 
@@ -16,16 +19,23 @@ const routes = {
 } as const satisfies Record<string, TabId>;
 
 export default function RootLayout() {
+  const [i18n] = useState(() => {
+    const [device] = getLocales();
+    return createAppI18n(device?.languageCode ?? device?.languageTag);
+  });
+
   return (
-    <AppThemeProvider>
-      <AppTabs />
-    </AppThemeProvider>
+    <I18nextProvider i18n={i18n}>
+      <AppThemeProvider>
+        <AppTabs />
+      </AppThemeProvider>
+    </I18nextProvider>
   );
 }
 
 function AppTabs() {
   const { palette } = useAppTheme();
-  const copy = useTabCopy();
+  const { t } = useTranslation();
   const { bottom } = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   // Expo Router includes the system inset in a custom tab bar height.
@@ -49,22 +59,25 @@ function AppTabs() {
         },
         tabBarIconStyle: { width: 48, height: 32 },
       }}>
-      {Object.entries(routes).map(([route, tab]) => (
-        <Tabs.Screen
-          key={route}
-          name={route}
-          options={{
-            title: copy[tab].title,
-            tabBarAccessibilityLabel: copy[tab].title,
-            tabBarIcon: ({ focused, color }) => (
-              <TabIcon tab={tab} focused={focused} color={color} />
-            ),
-            tabBarLabel: ({ focused, color, children }) => (
-              <TabLabel focused={focused} color={color} title={children} />
-            ),
-          }}
-        />
-      ))}
+      {Object.entries(routes).map(([route, tab]) => {
+        const title = t(`tabs.${tab}.title`);
+        return (
+          <Tabs.Screen
+            key={route}
+            name={route}
+            options={{
+              title,
+              tabBarAccessibilityLabel: title,
+              tabBarIcon: ({ focused, color }) => (
+                <TabIcon tab={tab} focused={focused} color={color} />
+              ),
+              tabBarLabel: ({ focused, color }) => (
+                <TabLabel focused={focused} color={color} title={title} />
+              ),
+            }}
+          />
+        );
+      })}
     </Tabs>
   );
 }

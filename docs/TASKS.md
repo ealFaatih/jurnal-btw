@@ -80,11 +80,44 @@ Pengguna mengonfirmasi **10/10 pengujian lulus** melalui Expo Go pada Redmi Note
 | Semua pilihan tema dapat diakses | Lulus |
 | Reload mengembalikan pilihan ke Ikuti Sistem | Lulus |
 
+## Phase 4.3 — Bilingual Localization (selesai)
+
+- [x] Verifikasi baseline `c0f4290` (`Implement light and dark themes`) pada `main` dan `origin/main` dengan workspace awal bersih.
+- [x] Bundel kamus `id` dan `en` untuk i18next dan react-i18next. Gunakan bahasa utama dari expo-localization pada awal sesi dengan fallback en.
+- [x] Tambahkan Pengaturan → Bahasa Aplikasi. Hubungkan preferensi sesi ke `LanguagePreferenceStore`, judul, deskripsi, label navigasi, label aksesibilitas dan pilihan tema.
+- [x] Pertahankan nama Jurnal Btw dan teks pengguna. Sediakan `useFormatters()` untuk tanggal kalender, timestamp dan nominal IDR bulat.
+- [x] Jalankan `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd ls --all`, `npx.cmd expo install --check` dan `npx.cmd --yes expo-doctor@1.21.9`. Semua lulus, termasuk 20/20 pemeriksaan Expo Doctor.
+- [x] Jalankan `node --test --test-reporter=spec tests/localization.test.mjs` di Asia/Jakarta, America/Los_Angeles dan Pacific/Kiritimati. Empat uji per zona lulus untuk fallback, kesetaraan key, tanggal dan IDR.
+- [x] Jalankan simulasi React melalui `node -` memakai i18next asli dan komponen native simulasi. Sebanyak 175 kondisi render, 45 pergantian bahasa dan 700 aksi `GO_BACK` TabRouter lulus. Simulasi mencakup lima tab, pilihan tema, label aksesibilitas, skala font hingga 1,8, inset dan orientasi.
+- [x] Uji manifest Expo Go dan bundle pengembangan Android melalui Metro lokal. Keduanya mengembalikan HTTP 200. Bundle memuat 22 teks navigasi, bahasa dan tema id/en.
+
+### Uji bahasa Android
+
+Pemilik proyek mengonfirmasi **12/12 hasil lulus** melalui Expo Go pada Redmi Note 11 tanpa laporan bug. Dua baris terakhir mencatat hasil bahasa dan tema dari satu pengujian Reload. [Langkah pengujian](../README.md#uji-phase-43-dengan-expo-go-android)
+
+| No. | Hasil pengamatan | Status |
+| --- | --- | --- |
+| 1 | Bahasa awal mengikuti bahasa HP. | Lulus |
+| 2 | Peralihan antara Bahasa Indonesia dan English berhasil. | Lulus |
+| 3 | Kelima tab langsung berubah bahasa tanpa Reload. | Lulus |
+| 4 | Nama Jurnal Btw tetap sama. | Lulus |
+| 5 | Mode Terang dan Mode Gelap tetap berfungsi. | Lulus |
+| 6 | Tombol Kembali Android berfungsi. | Lulus |
+| 7 | Teks besar dapat dibaca dan halaman dapat digulir. | Lulus |
+| 8 | Rotasi layar dan area aman berfungsi. | Lulus |
+| 9 | TalkBack membaca label dengan benar. | Lulus |
+| 10 | Bahasa dapat diganti tanpa internet setelah aplikasi dimuat. | Lulus |
+| 11 | Setelah Reload, bahasa kembali mengikuti HP. | Lulus |
+| 12 | Setelah Reload, tema kembali mengikuti sistem. | Lulus |
+
+- [x] Ulangi typecheck, lint, pemeriksaan dependency, Expo Doctor dan tes lokalisasi sebelum commit. Semua lulus.
+- [x] Terima persetujuan pengguna untuk commit `Add bilingual localization` dan push ke `origin/main`.
+
 ## Lanjutan Phase 4 dan Phase 5
 
-- [ ] Siapkan onboarding, UI profil lokal, pilihan bahasa, serta layout fitur sesuai rancangan.
+- [ ] Siapkan onboarding, UI profil lokal, serta layout fitur sesuai rancangan.
 - [ ] Implementasikan SQLite migrations, profile/settings, typed data access dan test.
-- [ ] Phase 5 — simpan preferensi `light`, `dark` atau `system` di SQLite dan uji pemulihan pilihan setelah restart.
+- [ ] Phase 5 — simpan preferensi bahasa (`id` atau `en`) dan tema (`light`, `dark` atau `system`) melalui SQLite. Uji pemulihan pilihan setelah restart.
 
 ## Phase 6–8
 - [ ] CRUD template, recurring hari tertentu/harian, archive dengan history.

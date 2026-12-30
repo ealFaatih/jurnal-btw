@@ -1,16 +1,17 @@
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/Screen';
 import { TabIllustration } from '@/components/TabIllustration';
-import { useTabCopy, type TabId } from '@/i18n/tabs';
+import type { TabId } from '@/i18n';
 import { useAppTheme } from '@/providers/AppThemeProvider';
 import { spacing, typography } from '@/theme';
 
-export function TabScreen({ tab }: { tab: TabId }) {
+export function TabScreen({ tab }: { tab: Exclude<TabId, 'settings'> }) {
   const { palette } = useAppTheme();
-  const { title, description } = useTabCopy()[tab];
-  const { width, height } = useWindowDimensions();
-  const landscape = width > height && width >= 600;
+  const { t } = useTranslation();
+  const { width, height, fontScale } = useWindowDimensions();
+  const landscape = width > height && width >= 600 && fontScale <= 1.3;
 
   return (
     <Screen>
@@ -20,9 +21,11 @@ export function TabScreen({ tab }: { tab: TabId }) {
         </View>
         <View style={styles.copy}>
           <Text accessibilityRole="header" style={[styles.title, { color: palette.text }]}>
-            {title}
+            {t(`tabs.${tab}.title`)}
           </Text>
-          <Text style={[styles.body, { color: palette.secondaryText }]}>{description}</Text>
+          <Text style={[styles.body, { color: palette.secondaryText }]}>
+            {t(`tabs.${tab}.description`)}
+          </Text>
         </View>
       </View>
     </Screen>

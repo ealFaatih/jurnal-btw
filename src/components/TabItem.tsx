@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View, type ColorValue } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import type { TabId } from '@/i18n/tabs';
+import type { TabId } from '@/i18n';
 import { brand, radius, typography } from '@/theme';
 
 const icons: Record<TabId, string> = {
