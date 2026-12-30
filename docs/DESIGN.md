@@ -17,15 +17,28 @@ Pemilik proyek akan membuat logo sendiri menggunakan Figma. Uji keterbacaan, uku
 
 ### Penerapan Phase 4.1
 
-Gunakan token di `src/theme.ts`. Tema mengikuti pengaturan Android. Bilah navigasi memakai warna surface. Ikon aktif tampil di atas warna accent dengan label tebal. Label aktif menggunakan primary di tema terang dan accent di tema gelap.
+Gunakan token di `src/theme.ts`. Bilah navigasi memakai warna surface. Ikon aktif tampil di atas warna accent dengan label tebal. Label aktif menggunakan primary di tema terang dan accent di tema gelap.
 
 | Token | Light | Dark |
 |---|---|---|
 | Teks utama | #163042 | #F2F7FA |
 | Teks sekunder dan tab inaktif | #526575 | #B7C8D4 |
 | Garis pemisah | #DAE3EB | #354654 |
+| Latar opsi tema terpilih | #E4F2FA | #203C31 |
 
 Skala spacing terdiri dari 4, 8, 16, 24, 32 dan 48 dp. Radius tersedia dalam ukuran 8, 16, 24 dp dan bentuk kapsul. Tipografi memakai font sistem dengan ukuran dasar 32 sp untuk judul, 19 sp untuk nama aplikasi, 16 sp untuk isi dan 12 sp untuk label tab. Ikon garis dan ilustrasi memakai SVG lokal. Font dan ikon ini merupakan pilihan awal untuk uji perangkat.
+
+### Phase 4.2 — Tampilan
+
+Di Pengaturan, tampilkan tiga pilihan sebagai grup radio. Setiap baris memiliki ikon, label dan target sentuh dengan tinggi minimal 64 dp. Opsi aktif memiliki titik di dalam lingkaran, label tebal dan latar berbeda. Teks dapat membungkus dan layar dapat digulir. Ukuran dasar judul bagian 18 sp dan teks bantuan 14 sp.
+
+| Pilihan | English | Nilai sesi | Perilaku |
+|---|---|---|---|
+| Mode Terang | Light Mode | `light` | Selalu gunakan palet terang. |
+| Mode Gelap | Dark Mode | `dark` | Selalu gunakan palet gelap. |
+| Ikuti Sistem | System Default | `system` | Pilihan awal. Gunakan tema perangkat terkini dengan cadangan terang. |
+
+`AppThemeProvider` berada di atas lima tab. Tema efektif mengatur tampilan layar, ikon, ilustrasi, warna navigasi dan status bar. Ikon status bar berwarna gelap pada latar terang dan terang pada latar gelap. Pilihan di Settings menandai preferensi pengguna, termasuk ketika tema perangkat kebetulan sama dengan pilihan manual.
 
 ## Navigasi
 Pertahankan lima bottom tabs agar tidak terlalu ramai:
@@ -39,7 +52,7 @@ Pertahankan lima bottom tabs agar tidak terlalu ramai:
 
 Calendar History tersedia melalui Statistics dan pintasan tanggal Today. Tab Finance khusus mencatat dan merangkum pengeluaran.
 
-Pada Phase 4.1, `today` menggunakan rute awal `/` di `src/app/index.tsx`. Tab lain memakai rute sesuai ID, termasuk `/insights` untuk Statistics. Setiap layar memakai `TabScreen` dengan judul dan deskripsi dari `src/i18n/tabs.ts`. Bahasa utama perangkat memilih label id atau en dengan fallback en. Layar mengikuti safe area dan menyediakan scroll ketika ruang terbatas.
+`today` menggunakan rute awal `/` di `src/app/index.tsx`. Tab lain memakai rute sesuai ID, termasuk `/insights` untuk Statistics. Komponen `Screen` mengatur safe area dan scroll untuk lima tab. Empat tab pertama memakai `TabScreen`. Settings menampilkan pilihan tema. Bahasa utama perangkat memilih label id atau en dari `src/i18n/tabs.ts` dengan fallback en.
 
 ## Flow utama
 - Onboarding: nama lokal, pilihan bahasa/tema → Today. Jelaskan bahwa data berada di perangkat.

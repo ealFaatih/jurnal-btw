@@ -2,6 +2,40 @@
 
 Target release v1.0.0
 
+## Unreleased — Phase 4.2 light and dark themes complete
+
+### Added
+- Added an app-wide theme context and a session-scoped `ThemePreferenceStore` interface. The initial selection is System Default. A full reload or restart resets the session. SQLite persistence is planned for Phase 5.
+- Added a labeled Appearance radio group in Settings with Light Mode, Dark Mode and System Default, including Indonesian and English copy.
+
+### Changed
+- Reused the Phase 4.1 palettes and brand colors. The selected theme drives all five screens, navigation, text, status bar icon style and SVG illustrations. Only System Default follows device appearance changes.
+- Shared the safe area and scroll container between the four screen shells and Settings.
+
+### Verification
+- Verified the `Add design system and navigation` baseline (`441fb9b`) on local `main` and `origin/main`.
+- Passed TypeScript, lint, `npm ls --all`, `npx expo install --check` and `npx expo-doctor@1.21.9` (20/20).
+- Exercised 132 theme states across five tabs using a local React renderer with simulated native components, device appearance, screen dimensions and locales. The tested text color pairs had minimum contrast ratios of 5.15:1 in Light Mode and 8.50:1 in Dark Mode.
+- Local Metro served the Expo Go manifest and Android development bundle with HTTP 200. The bundle contained the theme provider and all 18 navigation and appearance labels in Indonesian and English.
+- Re-ran type checking, lint, the npm dependency tree check, Expo SDK compatibility checks and Expo Doctor (20/20). The React regression simulation also passed again across all five tabs.
+
+### Phase 4.2 Android device tests
+
+The project owner confirmed all ten tests passed in Expo Go on a Redmi Note 11, reported no bugs and approved the Phase 4.2 commit and push.
+
+| Test | Result |
+|---|---|
+| System Default follows changes to the device theme | Pass |
+| Light Mode stays light when the device theme changes | Pass |
+| Dark Mode stays dark when the device theme changes | Pass |
+| Theme consistency across all five tabs | Pass |
+| Icons, illustrations and status bar match the theme | Pass |
+| Android Back | Pass |
+| Text size | Pass |
+| Screen rotation and safe areas | Pass |
+| All three theme options are reachable | Pass |
+| Reload restores System Default | Pass |
+
 ## Unreleased — Phase 4.1 design system and navigation complete
 
 ### Added

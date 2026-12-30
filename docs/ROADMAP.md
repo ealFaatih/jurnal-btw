@@ -5,8 +5,8 @@
 | 1 | Environment Setup | VS Code/Codex, Node/NPM, Git/GitHub, Expo Go, EAS tersedia (dilaporkan selesai). |
 | 2 | Project Planning | Delapan dokumen konsisten dan usulan teknis Jurnal Btw disetujui. |
 | 3 | Project Initialization **(selesai)** | Baseline perencanaan tersedia di Git lokal dan GitHub Public. Fondasi Expo, TypeScript dan Expo Router mempertahankan dokumentasi. Pemeriksaan paket dan kedua uji Expo Go Android lulus. |
-| 4 | UI/UX Development | **Phase 4.1 selesai.** Tema, lima tab dan kerangka layar lulus uji perangkat. Pekerjaan berikutnya mencakup UI profil lokal, pilihan bahasa dan tema, serta data uji fiktif terisolasi. |
-| 5 | Database Implementation | SQLite services, migration, profile/settings persistence, constraints dan test. |
+| 4 | UI/UX Development | **Phase 4.1 dan 4.2 selesai.** Sisa pekerjaan mencakup UI profil lokal, pilihan bahasa serta data uji fiktif terisolasi. |
+| 5 | Database Implementation | SQLite services, migration, penyimpanan profil dan pengaturan termasuk pemulihan preferensi tema setelah restart, constraints dan test. |
 | 6 | Daily Routine Management | CRUD, recurring harian/hari tertentu, checklist/history, rollover dan idempotence. |
 | 7 | Journal & Idea Notes | CRUD catatan, tanggal kejadian dan timestamp pencatatan. |
 | 8 | Streak & Statistics | Daily/activity streak, progress, longest/current, calendar history. |
@@ -24,6 +24,14 @@ Gunakan Expo Go untuk iterasi awal; native feature tertentu harus diuji melalui 
 
 Commit `Initialize Expo project` (`4aee8dc`) menjadi baseline Phase 4.1. TypeScript, lint, dependensi, kompatibilitas SDK dan Expo Doctor lulus. Pengguna mengonfirmasi 8/8 uji Expo Go di Redmi Note 11 lulus, mencakup kelima tab, indikator aktif, Back Android, Reload, tema terang, tema gelap, ukuran teks dan rotasi layar. [Rincian uji perangkat](TASKS.md#uji-perangkat)
 
-Phase 4.2 menunggu persetujuan pengguna.
+## Phase 4.2 — Light & Dark Mode (selesai)
+
+Baseline `Add design system and navigation` (`441fb9b`). Pengguna dapat memilih Mode Terang, Mode Gelap atau Ikuti Sistem melalui Pengaturan → Tampilan. Pilihan berlaku selama sesi. Phase 5 akan menyimpan preferensi melalui SQLite.
+
+Pengguna mengonfirmasi **10/10 uji Expo Go pada Redmi Note 11 lulus** dan menyetujui commit serta push. Pemeriksaan lokal TypeScript, lint, dependensi dan kompatibilitas SDK lulus. Expo Doctor lulus 20/20 pemeriksaan. [Rincian pengujian tema](TASKS.md#uji-tema-android)
+
+Phase 4.3 menunggu persetujuan pengguna.
+
+## Persiapan rilis
 
 Pemilik proyek akan membuat logo sendiri menggunakan Figma. Package ID, signing key, dan strategi update perlu ditetapkan sebelum rilis. Simpan signing key di luar repository publik.

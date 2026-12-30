@@ -1,5 +1,5 @@
 import { DarkTheme, DefaultTheme } from 'expo-router';
-import { useColorScheme, type TextStyle } from 'react-native';
+import type { TextStyle } from 'react-native';
 
 export const brand = {
   primary: '#1B6B93',
@@ -16,6 +16,7 @@ export const colors = {
     secondaryText: '#526575',
     border: '#DAE3EB',
     active: brand.primary,
+    selectedSurface: '#E4F2FA',
     illustration: '#DCEEF6',
     detail: '#70B8D6',
   },
@@ -26,6 +27,7 @@ export const colors = {
     secondaryText: '#B7C8D4',
     border: '#354654',
     active: brand.accent,
+    selectedSurface: '#203C31',
     illustration: '#203A49',
     detail: '#70B8D6',
   },
@@ -46,6 +48,8 @@ export const typography = {
   brand: { fontSize: 19, lineHeight: 26, fontWeight: '700', letterSpacing: -0.5 },
   title: { fontSize: 32, lineHeight: 40, fontWeight: '700', letterSpacing: -0.8 },
   body: { fontSize: 16, lineHeight: 24, fontWeight: '400' },
+  section: { fontSize: 18, lineHeight: 26, fontWeight: '600' },
+  caption: { fontSize: 14, lineHeight: 21, fontWeight: '400' },
   tab: { fontSize: 12, lineHeight: 16, fontWeight: '500' },
 } as const satisfies Record<string, TextStyle>;
 
@@ -67,9 +71,7 @@ function createTheme(base: typeof DefaultTheme, palette: (typeof colors)[keyof t
   };
 }
 
-const lightTheme = createTheme(DefaultTheme, colors.light);
-const darkTheme = createTheme(DarkTheme, colors.dark);
-
-export function useAppTheme() {
-  return useColorScheme() === 'dark' ? darkTheme : lightTheme;
-}
+export const themes = {
+  light: createTheme(DefaultTheme, colors.light),
+  dark: createTheme(DarkTheme, colors.dark),
+};

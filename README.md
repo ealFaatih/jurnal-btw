@@ -20,9 +20,23 @@ Jurnal Btw adalah aplikasi manajemen kehidupan pribadi Android yang menggabungka
 - Financial Tracker: khusus pengeluaran, dengan kategori yang dapat dikelola, grafik distribusi kategori, serta rekap harian, pekanan (Senin–Minggu), bulanan, dan tahunan. Nominal tersimpan sebagai bilangan bulat rupiah positif.
 - Profil lokal, pengingat lokal, pengaturan bahasa/tema, ekspor/impor backup lokal.
 
+### Phase 4.2 selesai — Light & Dark Mode
+
+Buka **Pengaturan → Tampilan**. Pilihan langsung berlaku di semua tab, termasuk teks, latar, ikon, ilustrasi, navigasi, dan status bar.
+
+| Pilihan | Perilaku |
+|---|---|
+| Mode Terang | Aplikasi selalu memakai tema terang selama pilihan ini aktif. |
+| Mode Gelap | Aplikasi selalu memakai tema gelap selama pilihan ini aktif. |
+| Ikuti Sistem | Pilihan awal. Tema mengikuti perubahan tampilan perangkat. |
+
+Pilihan berlaku selama sesi berjalan, termasuk saat berpindah tab dan memutar layar. Setelah Reload penuh atau aplikasi dimulai ulang, tema kembali ke **Ikuti Sistem**. Penyimpanan permanen preferensi tema melalui SQLite dijadwalkan pada Phase 5.
+
+Pemilik proyek mengonfirmasi **10/10 pengujian lulus** melalui Expo Go pada Redmi Note 11. Pengujian mencakup ketiga pilihan tema, konsistensi di lima tab, ikon, ilustrasi dan status bar, Back Android, ukuran teks, rotasi dan safe area, akses ke seluruh pilihan, serta reset setelah Reload. Pengguna tidak melaporkan bug. [Rincian hasil uji](docs/TASKS.md#uji-tema-android)
+
 ### Phase 4.1 selesai — Design System & Navigation
 
-Jurnal Btw membuka tab **Hari ini** saat dijalankan dari root proyek. Lima tab di bawah layar menampilkan judul, ilustrasi, dan deskripsi singkat. Tab aktif memakai penanda hijau dan label tebal. Tema mengikuti pengaturan Light atau Dark di Android. Bahasa utama perangkat menentukan label Indonesia atau Inggris, dengan bahasa Inggris sebagai cadangan.
+Jurnal Btw membuka tab **Hari ini** saat dijalankan dari root proyek. Tab aktif memakai penanda hijau dan label tebal. Bahasa utama perangkat menentukan label Indonesia atau Inggris, dengan bahasa Inggris sebagai cadangan.
 
 | Indonesia | English | Rute |
 |---|---|---|
@@ -56,7 +70,7 @@ Pemilik proyek mengonfirmasi kedua pengujian melalui Expo Go di Redmi Note 11 da
 | Android First Launch Test | Lulus | Teks **Jurnal Btw** muncul saat aplikasi pertama dibuka. |
 | Reload Test | Lulus | Teks **Jurnal Btw** tetap tampil setelah memilih **Reload**. |
 
-### Uji Phase 4.1 dengan Expo Go Android
+### Cara mengulang uji tema di Expo Go Android
 
 Gunakan Node.js 24 LTS dan npm 11. Pastikan Expo Go di HP mendukung SDK 58. Pilih Android dan SDK 58 di [halaman resmi Expo Go](https://expo.dev/go?device=true&platform=android&sdkVersion=58).
 
@@ -64,10 +78,12 @@ Gunakan Node.js 24 LTS dan npm 11. Pastikan Expo Go di HP mendukung SDK 58. Pili
 2. Hubungkan komputer dan HP ke jaringan Wi-Fi yang sama.
 3. Jalankan `npm.cmd start` dan biarkan terminal terbuka.
 4. Buka Expo Go di Android, pilih **Scan QR code**, lalu pindai kode QR di terminal.
-5. Pastikan **Jurnal Btw** dan **Hari ini** atau **Today** muncul. Ketuk kelima tab. Cocokkan judul dengan label, cek penanda tab aktif, lalu tekan Back Android dari tab lain untuk kembali ke tab pertama.
-6. Coba tema terang dan gelap dari pengaturan Android. Periksa kontras teks, ikon, dan status bar. Uji label **Pengaturan** dan **Statistics** dengan teks yang diperbesar. Jika rotasi aktif, periksa juga posisi tab saat HP mendatar.
-7. Pilih **Reload** di Expo Go dan pastikan aplikasi terbuka kembali tanpa error. Catat model HP, versi Android dan Expo Go jika tersedia, serta hasil pengujian.
-8. Tekan `Ctrl+C` di terminal untuk menghentikan Metro.
+5. Buka **Pengaturan → Tampilan**. Pastikan **Ikuti Sistem** terpilih. Ubah tema Android dari terang ke gelap dan kembali ke terang. Periksa perubahan tampilan aplikasi setelah kembali dari pengaturan Android.
+6. Pilih **Mode Gelap** saat HP bertema terang. Periksa kelima tab, tombol Back, indikator aktif, teks, latar, ikon, ilustrasi, dan keterbacaan jam serta ikon status bar. Ubah tema HP ke gelap lalu terang. Aplikasi harus tetap gelap.
+7. Pilih **Mode Terang**. Ubah tema HP ke gelap. Pastikan aplikasi tetap terang saat berpindah tab, memutar layar, dan memperbesar teks. Pastikan ketiga pilihan bisa dijangkau dengan scroll dan hanya satu yang terpilih.
+8. Pilih **Ikuti Sistem**. Aplikasi harus langsung mengikuti tema gelap HP. Ganti Android ke terang dan pastikan aplikasi ikut berubah.
+9. Pilih **Mode Gelap** saat Android terang. Jalankan **Reload** penuh dari Expo Go. Buka Pengaturan dan pastikan **Ikuti Sistem** aktif kembali dengan tampilan terang.
+10. Catat model HP, versi Android dan Expo Go jika tersedia, serta hasil tiap langkah. Tekan `Ctrl+C` di terminal untuk menghentikan Metro.
 
 Jika QR terbaca tetapi aplikasi gagal terhubung, periksa apakah Wi-Fi mengizinkan komunikasi antarperangkat dan akses Node.js di firewall jaringan privat. Untuk memulai ulang dengan cache Metro baru, jalankan `npm.cmd start -- --clear`.
 
@@ -76,17 +92,24 @@ Periksa fondasi dari root proyek dengan PowerShell.
 ```powershell
 npm.cmd run typecheck
 npm.cmd run lint
+npm.cmd ls --all
 npx.cmd expo install --check
-npx.cmd expo-doctor
+npx.cmd --yes expo-doctor@1.21.9
 ```
 
 ## English
 
 Jurnal Btw is an offline-first Android personal life management app combining recurring routine checklists, dated journal entries and an expense-only Financial Tracker with day, week, month and year summaries. It uses an on-device database, local profile, local reminders, Indonesian/English UI, light/dark themes and local backup/restore. The project owner will create the logo in Figma. The GitHub repository is public. Keep private device data out of Git. APK distribution is intended without requiring Play Store publication, with a zero additional cost target.
 
+### Phase 4.2 complete — Light & Dark Mode
+
+Open **Settings → Appearance**. **System Default** follows the device theme. **Light Mode** and **Dark Mode** override it across all five tabs, the navigation bar, illustrations and status bar. The choice lasts for the current session. A full reload or restart restores **System Default**. Phase 5 will add persistent theme preferences through SQLite.
+
+The project owner confirmed **10/10 tests passed** in Expo Go on a Redmi Note 11 and reported no bugs. The tests covered the three modes, consistency across five tabs, icons and illustrations, status bar, Android Back, text sizing, rotation and safe areas, access to all choices, and the reset after Reload. [Device test results](CHANGELOG.md#phase-42-android-device-tests)
+
 ### Phase 4.1 complete — Design System & Navigation
 
-The five Expo Router tabs open simple screens with a title, illustration and description. Today is the initial screen. A green indicator and bold label mark the selected tab. The theme follows Android settings. The device's primary language selects Indonesian or English, with English as the fallback.
+Today is the initial screen. A green indicator and bold label mark the selected tab. The device's primary language selects Indonesian or English, with English as the fallback.
 
 The project owner confirmed that all eight checks passed in Expo Go on a Redmi Note 11. The tests covered navigation across all five tabs, the active tab indicator, Android Back, Reload, Light Mode, Dark Mode, text size and screen rotation.
 
@@ -96,7 +119,7 @@ The project owner confirmed that both the Android First Launch Test and the Relo
 
 ### Android quick start
 
-Use Node.js 24 LTS, npm 11 and Expo Go for SDK 58. From the project root, run `npm ci` after cloning, then `npm start`. Connect both devices to the same Wi-Fi network and scan the QR code in Expo Go. Check all five tabs, Android Back, light and dark appearance, large text, and Reload. The app icon is a temporary Expo asset.
+Use Node.js 24 LTS, npm 11 and Expo Go for SDK 58. From the project root, run `npm ci` after cloning, then `npm start`. Connect both devices to the same Wi-Fi network and scan the QR code in Expo Go. Test all three appearance options against Android theme changes, check all five tabs, Android Back, large text and rotation, then reload to verify the session reset. The app icon is a temporary Expo asset.
 
 ## Technology stack
 

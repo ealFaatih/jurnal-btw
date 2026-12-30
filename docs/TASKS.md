@@ -51,10 +51,40 @@ Pengguna mengonfirmasi **8/8 pengujian lulus** melalui Expo Go pada Redmi Note 1
 - [x] Perubahan ukuran teks lulus uji.
 - [x] Rotasi layar lulus uji.
 
+## Phase 4.2 — Light & Dark Mode (selesai)
+
+- [x] Verifikasi baseline `441fb9b` di `main` dan `origin/main`.
+- [x] Pusatkan tema di `AppThemeProvider` dan gunakan token Phase 4.1 pada layar, navigasi, ikon, ilustrasi dan status bar.
+- [x] Buat grup radio Tampilan dengan label id/en untuk Mode Terang, Mode Gelap dan Ikuti Sistem (pilihan awal).
+- [x] Pisahkan preferensi sesi dari tema efektif melalui interface `ThemePreferenceStore`.
+- [x] Jalankan `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd ls --all`, `npx.cmd expo install --check` dan `npx.cmd --yes expo-doctor@1.21.9`. Semua lulus, termasuk 20/20 pemeriksaan Expo Doctor.
+- [x] Uji regresi lokal melalui `node -` dengan React dan simulasi komponen native. Sebanyak 132 kondisi tema mencakup 660 komposisi tab. Rasio kontras minimum pasangan teks yang diuji adalah 5,15:1 untuk Light dan 8,50:1 untuk Dark.
+- [x] Periksa manifest Expo Go dan bundle pengembangan Android melalui Metro lokal. Keduanya mengembalikan HTTP 200. Bundle memuat provider dan label navigasi serta tema id/en.
+- [x] Jalankan ulang kelima pemeriksaan lokal sebelum penutupan. Semuanya lulus, termasuk 20/20 pemeriksaan Expo Doctor. Simulasi regresi React juga lulus untuk 132 kondisi tema pada lima tab.
+- [x] Catat hasil uji perangkat dan persetujuan pengguna untuk commit `Implement light and dark themes` serta push ke `origin/main`.
+
+### Uji tema Android
+
+Pengguna mengonfirmasi **10/10 pengujian lulus** melalui Expo Go pada Redmi Note 11 dan tidak melaporkan bug.
+
+| Pengujian | Hasil |
+|---|---|
+| Ikuti Sistem (System Default) mengikuti perubahan tema HP | Lulus |
+| Mode Terang (Light Mode) tetap terang saat tema HP berubah | Lulus |
+| Mode Gelap (Dark Mode) tetap gelap saat tema HP berubah | Lulus |
+| Tema konsisten di kelima tab | Lulus |
+| Ikon, ilustrasi dan status bar sesuai tema | Lulus |
+| Tombol Back Android | Lulus |
+| Ukuran teks | Lulus |
+| Rotasi layar dan safe area | Lulus |
+| Semua pilihan tema dapat diakses | Lulus |
+| Reload mengembalikan pilihan ke Ikuti Sistem | Lulus |
+
 ## Lanjutan Phase 4 dan Phase 5
 
-- [ ] Siapkan onboarding, UI profil lokal, pilihan bahasa dan tema, serta layout fitur sesuai rancangan.
+- [ ] Siapkan onboarding, UI profil lokal, pilihan bahasa, serta layout fitur sesuai rancangan.
 - [ ] Implementasikan SQLite migrations, profile/settings, typed data access dan test.
+- [ ] Phase 5 — simpan preferensi `light`, `dark` atau `system` di SQLite dan uji pemulihan pilihan setelah restart.
 
 ## Phase 6–8
 - [ ] CRUD template, recurring hari tertentu/harian, archive dengan history.

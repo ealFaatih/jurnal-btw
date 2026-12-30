@@ -29,6 +29,8 @@ Aplikasi Android untuk mengelola kegiatan rutin, jurnal pribadi, dan pengeluaran
 
 FR-01–14 dan FR-16–18 direncanakan untuk v1.0.0. FR-15 opsional. Financial Tracker khusus pengeluaran. Pemasukan, saldo, budgeting, target tabungan, integrasi bank, sinkronisasi cloud, multi-akun dan pembayaran adalah di luar lingkup.
 
+**Tahapan FR-12.** Pada Phase 4.2, pengguna memilih Mode Terang, Mode Gelap atau Ikuti Sistem. Pilihan awal Ikuti Sistem merespons perubahan tema perangkat. Pilihan manual tetap berlaku selama sesi. Phase 5 mencakup penyimpanan dan pemulihan preferensi melalui SQLite untuk memenuhi kriteria aplikasi setelah restart.
+
 ## 3. Aturan bisnis
 - Checklist dihasilkan sesuai tanggal lokal perangkat. Satu aktivitas maksimal satu occurrence per tanggal.
 - Perubahan template tidak menulis ulang checklist historis. Edit atau arsip berlaku mulai esok dan template baru boleh mulai hari ini. Occurrence yang terlewat dibuat sesuai versi jadwal yang berlaku dengan status belum selesai.

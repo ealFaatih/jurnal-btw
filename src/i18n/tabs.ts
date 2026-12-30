@@ -1,5 +1,7 @@
 import { useLocales } from 'expo-localization';
 
+import type { ThemePreference } from '@/preferences/theme';
+
 const en = {
   today: {
     title: 'Today',
@@ -19,7 +21,13 @@ const en = {
   },
   settings: {
     title: 'Settings',
-    description: 'The theme and language follow your device settings.',
+    appearance: 'Appearance',
+    options: {
+      light: 'Light Mode',
+      dark: 'Dark Mode',
+      system: 'System Default',
+    } satisfies Record<ThemePreference, string>,
+    description: 'Reloading or restarting the app resets the theme to System Default.',
   },
 };
 
@@ -44,7 +52,13 @@ const id: typeof en = {
   },
   settings: {
     title: 'Pengaturan',
-    description: 'Tema dan bahasa mengikuti pengaturan perangkatmu.',
+    appearance: 'Tampilan',
+    options: {
+      light: 'Mode Terang',
+      dark: 'Mode Gelap',
+      system: 'Ikuti Sistem',
+    },
+    description: 'Saat aplikasi dimuat ulang atau dimulai ulang, tema kembali ke Ikuti Sistem.',
   },
 };
 

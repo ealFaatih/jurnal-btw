@@ -1,14 +1,13 @@
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 
 import type { TabId } from '@/i18n/tabs';
-import { brand, useAppTheme } from '@/theme';
+import { useAppTheme } from '@/providers/AppThemeProvider';
+import { brand } from '@/theme';
 
-// The five drawings share a 280 x 196 canvas and the same ink and paper.
-const ink = brand.primary;
-const paper = brand.onPrimary;
+type DrawingColors = { ink: string; paper: string };
 const green = brand.accent;
 
-function Calendar() {
+function Calendar({ ink, paper }: DrawingColors) {
   return (
     <>
       <G transform="rotate(-7 138 100)">
@@ -26,12 +25,12 @@ function Calendar() {
         </G>
       </G>
       <Circle cx={184} cy={136} r={31} fill={green} />
-      <Path d="m169 136 10 10 20-22" strokeWidth={6} />
+      <Path d="m169 136 10 10 20-22" stroke={brand.onAccent} strokeWidth={6} />
     </>
   );
 }
 
-function Notebook() {
+function Notebook({ ink, paper }: DrawingColors) {
   return (
     <G transform="rotate(-11 135 98)">
       <Rect x={84} y={34} width={100} height={130} rx={12} fill={ink} />
@@ -47,7 +46,7 @@ function Notebook() {
   );
 }
 
-function Wallet() {
+function Wallet({ ink, paper }: DrawingColors) {
   return (
     <>
       <Path d="M72 84Q72 72 84 68l80-27q10-3 13 7l9 30" fill={ink} />
@@ -64,7 +63,7 @@ function Wallet() {
   );
 }
 
-function Chart() {
+function Chart({ ink, paper }: DrawingColors) {
   return (
     <>
       <Rect x={80} y={111} width={29} height={45} rx={6} fill={paper} />
@@ -76,7 +75,7 @@ function Chart() {
   );
 }
 
-function Controls() {
+function Controls({ ink, paper }: DrawingColors) {
   return (
     <G transform="rotate(-6 140 98)">
       <Rect x={81} y={49} width={126} height={110} rx={17} fill={ink} />
@@ -98,8 +97,9 @@ const illustrations = {
 };
 
 export function TabIllustration({ tab }: { tab: TabId }) {
-  const { palette } = useAppTheme();
+  const { dark, palette } = useAppTheme();
   const Illustration = illustrations[tab];
+  const ink = dark ? palette.detail : brand.primary;
 
   return (
     <Svg width="100%" height="100%" viewBox="0 0 280 196">
@@ -115,7 +115,7 @@ export function TabIllustration({ tab }: { tab: TabId }) {
         </G>
         <Path d="M220 35q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12Z" fill={green} />
         <G stroke={ink} strokeWidth={3.5}>
-          <Illustration />
+          <Illustration ink={ink} paper={palette.surface} />
         </G>
       </G>
     </Svg>
