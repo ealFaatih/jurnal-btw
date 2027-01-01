@@ -1,5 +1,27 @@
 # Changelog — Jurnal Btw
 
+## Unreleased — Phase 4.4 onboarding and local profile complete
+
+### Added
+- Added a session-only profile provider and a typed store interface. Phase 5 will persist the profile, language and theme through SQLite.
+- Added bilingual onboarding with a display name, language and appearance choices. The shared form trims names, rejects blank input and accepts up to 40 Unicode code points.
+- Protected the five tabs until profile creation. Get Started opens Today with a personal greeting. Settings updates the same profile. A full reload starts a new session.
+
+### Verification
+- Verified baseline `5d27e82` on local main, origin/main and GitHub. Type checking, lint, the dependency tree and Expo compatibility checks passed. Expo Doctor passed 20/20 checks.
+- Seven Node tests passed. A React simulation with mocked native inputs and Expo's TabRouter exercised 12 scenarios, 360 renders and 72 back actions.
+- Metro served the Expo Go manifest and Android development bundle with HTTP 200.
+- Type checking, lint, the npm dependency tree and Expo package compatibility passed again before commit. Expo Doctor passed 20/20 checks. All four localization tests and three profile tests passed.
+
+### Phase 4.4 Android device tests
+
+The project owner confirmed that all checks passed in Expo Go on a Redmi Note 11, reported no issues and approved the commit and push.
+
+- Onboarding, name validation, language and theme choices, personalized greetings and profile editing worked.
+- Android Back kept onboarding out of navigation history after profile creation.
+- The keyboard, scrolling, rotation, safe areas, text resizing and TalkBack worked.
+- A full Reload started a fresh session with an empty profile, the device language and the system theme.
+
 Target release v1.0.0
 
 ## Unreleased — Phase 4.3 bilingual localization complete

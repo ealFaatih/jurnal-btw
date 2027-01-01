@@ -52,7 +52,7 @@ Pertahankan lima bottom tabs agar tidak terlalu ramai:
 
 Calendar History tersedia melalui Statistics dan pintasan tanggal Today. Tab Finance khusus mencatat dan merangkum pengeluaran.
 
-`today` menggunakan rute awal `/` di `src/app/index.tsx`. Tab lain memakai rute sesuai ID, termasuk `/insights` untuk Statistics. Komponen `Screen` mengatur safe area dan scroll untuk lima tab. Empat tab pertama memakai `TabScreen`. Settings menampilkan pilihan bahasa dan tema.
+Setelah onboarding, `today` menggunakan rute awal `/` di `src/app/index.tsx`. Tab lain memakai rute sesuai ID, termasuk `/insights` untuk Statistics. Komponen `Screen` mengatur safe area dan scroll untuk lima tab. Empat tab pertama memakai `TabScreen`. Settings menampilkan profil lokal, bahasa dan tema.
 
 ### Phase 4.3 — Bahasa Aplikasi
 
@@ -63,6 +63,13 @@ Buka Pengaturan → Bahasa Aplikasi (Settings → Application Language). Gunakan
 - Pertahankan rute, pilihan tema aktif, nama Jurnal Btw dari konfigurasi dan teks yang ditulis pengguna. Pilihan bahasa manual berlaku selama sesi. Reload penuh membaca kembali bahasa perangkat.
 - Untuk teks besar, gunakan susunan vertikal di header Pengaturan serta layar utama saat ruang horizontal terbatas. Sediakan scroll dan label tab lengkap untuk pembaca layar.
 - `useFormatters()` mengikuti bahasa terpilih. Tanggal kalender `2024-02-29` tampil sebagai **29 Februari 2024** atau **February 29, 2024**. Timestamp memakai zona waktu perangkat. Nominal uji `125000` tampil sebagai **Rp125.000** atau **IDR 125,000**, tanpa pecahan. Nilai ini hanya contoh format.
+
+### Phase 4.4 — Onboarding dan Profil Lokal
+
+- Saat profil kosong, tampilkan nama aplikasi, ilustrasi kalender, penjelasan sesi, kolom nama, pilihan bahasa dan tampilan, serta tombol **Mulai / Get Started**. Gunakan safe area di empat sisi dan scroll hingga tombol terakhir.
+- Gunakan `ProfileForm` untuk pembuatan dan penyuntingan. Pangkas spasi tepi, pertahankan spasi di tengah dan tolak nama kosong. Batas awal yang dipilih untuk uji adalah 40 code point Unicode. Tampilkan pesan validasi sesuai bahasa aktif dan arahkan fokus ke kolom nama jika input salah.
+- Setelah profil dibuat, tampilkan lima tab dengan Hari ini sebagai tujuan pertama. Pertahankan ejaan nama panggilan dalam sapaan. Tombol Back dari tab lain kembali ke Hari ini.
+- Pengaturan → Profil Lokal memakai tombol **Simpan nama / Save name**. Nama baru berlaku setelah validasi berhasil. Profil dan preferensi direset saat Reload penuh sampai integrasi SQLite pada Phase 5.
 
 ## Flow utama
 - Onboarding: nama lokal, pilihan bahasa/tema → Today. Jelaskan bahwa data berada di perangkat.

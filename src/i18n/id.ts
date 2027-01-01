@@ -1,6 +1,20 @@
 import type { en } from './en';
 
 export const id: typeof en = {
+  profile: {
+    welcome: 'Selamat datang',
+    session: 'Profil hanya ada di perangkat ini selama sesi berjalan. Muat ulang aplikasi untuk memulai kembali.',
+    title: 'Profil Lokal',
+    label: 'Nama panggilan',
+    placeholder: 'Masukkan nama panggilan',
+    hint: 'Gunakan hingga {{max}} karakter. Nama ini muncul di Hari ini.',
+    required: 'Masukkan nama yang berisi karakter selain spasi.',
+    tooLong: 'Persingkat nama hingga {{max}} karakter.',
+    start: 'Mulai',
+    save: 'Simpan nama',
+    saved: 'Nama diperbarui untuk sesi ini.',
+    greeting: 'Halo, {{name}}!',
+  },
   tabs: {
     today: {
       title: 'Hari ini',

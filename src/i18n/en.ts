@@ -1,6 +1,20 @@
 import type { ThemePreference } from '@/preferences/theme';
 
 export const en = {
+  profile: {
+    welcome: 'Welcome',
+    session: 'Your profile stays on this device for this session only. Reloading starts a new session.',
+    title: 'Local Profile',
+    label: 'Display name',
+    placeholder: 'Enter a display name',
+    hint: 'Use up to {{max}} characters. This name appears on Today.',
+    required: 'Enter a name with at least one non-space character.',
+    tooLong: 'Shorten your name to {{max}} characters or fewer.',
+    start: 'Get Started',
+    save: 'Save name',
+    saved: 'Name updated for this session.',
+    greeting: 'Hello, {{name}}!',
+  },
   tabs: {
     today: {
       title: 'Today',

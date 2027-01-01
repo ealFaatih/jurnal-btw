@@ -113,11 +113,42 @@ Pemilik proyek mengonfirmasi **12/12 hasil lulus** melalui Expo Go pada Redmi No
 - [x] Ulangi typecheck, lint, pemeriksaan dependency, Expo Doctor dan tes lokalisasi sebelum commit. Semua lulus.
 - [x] Terima persetujuan pengguna untuk commit `Add bilingual localization` dan push ke `origin/main`.
 
+## Phase 4.4 — Onboarding & Local Profile UI (selesai)
+
+- [x] Verifikasi commit `5d27e82` di `main`, `origin/main` dan GitHub dengan workspace awal bersih.
+- [x] Gunakan `ProfileProvider` dan interface `ProfileStore` untuk satu nama selama sesi. Validasi input saat membuat dan mengedit profil.
+- [x] Gunakan pilihan bahasa dan tampilan yang sama pada onboarding dan Pengaturan. Batasi akses rute berdasarkan keberadaan profil dengan `Tabs.Protected`.
+- [x] Tambahkan sapaan Hari ini dan penyuntingan Profil Lokal dalam dua bahasa.
+- [x] Jalankan typecheck, lint, pemeriksaan dependency dan kompatibilitas Expo. Expo Doctor lulus 20/20. Tujuh tes Node lulus untuk profil dan lokalisasi.
+- [x] Jalankan simulasi React melalui `node -` dengan komponen native simulasi dan TabRouter lokal. Sebanyak 12 skenario mencakup 360 render dan 72 aksi Back. Uji pembuatan, validasi, edit, sapaan, bahasa, tema, lima tab dan reset sesi.
+- [x] Periksa manifest Expo Go dan bundle Android di Metro lokal. Keduanya mengembalikan HTTP 200. Bundle memuat onboarding serta teks profil id/en.
+
+### Uji profil Android
+
+Pemilik proyek mengonfirmasi seluruh pengujian melalui Expo Go pada Redmi Note 11 lulus tanpa kendala. [Langkah pengujian](../README.md#uji-phase-44-dengan-expo-go-android)
+
+- [x] Onboarding muncul pada awal sesi.
+- [x] Validasi nama kosong, spasi, Unicode dan batas panjang nama berfungsi.
+- [x] Pilihan bahasa dan tema berfungsi saat onboarding.
+- [x] Hari ini menampilkan sapaan personal setelah profil dibuat.
+- [x] Pengguna dapat mengedit nama di Profil Lokal dan melihat sapaan baru.
+- [x] Navigasi Back berfungsi dan onboarding tetap tertutup setelah profil dibuat dalam sesi yang sama.
+- [x] Keyboard Android dan scroll berfungsi pada formulir.
+- [x] Rotasi, safe area dan perubahan ukuran teks berfungsi.
+- [x] Pengujian TalkBack lulus.
+- [x] Reload penuh memulai kembali onboarding dengan profil kosong, bahasa perangkat dan tema sistem.
+
+### Verifikasi akhir Phase 4.4
+
+- [x] Jalankan ulang `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd ls --all`, `npx.cmd expo install --check` dan `npx.cmd --yes expo-doctor@1.21.9`. Semua lulus, termasuk 20/20 pemeriksaan Expo Doctor.
+- [x] Jalankan `node --test --test-reporter=spec tests/localization.test.mjs tests/profile.test.mjs`. Empat tes lokalisasi dan tiga tes profil lulus. Node memberi peringatan `MODULE_TYPELESS_PACKAGE_JSON` saat membaca modul TypeScript.
+- [x] Catat persetujuan pengguna untuk commit `Add onboarding and profile interface` dan push ke `origin/main`.
+
 ## Lanjutan Phase 4 dan Phase 5
 
-- [ ] Siapkan onboarding, UI profil lokal, serta layout fitur sesuai rancangan.
+- [ ] Siapkan layout fitur sesuai rancangan pada tahap selanjutnya.
 - [ ] Implementasikan SQLite migrations, profile/settings, typed data access dan test.
-- [ ] Phase 5 — simpan preferensi bahasa (`id` atau `en`) dan tema (`light`, `dark` atau `system`) melalui SQLite. Uji pemulihan pilihan setelah restart.
+- [ ] Phase 5 — simpan profil lokal, bahasa (`id` atau `en`) dan tema (`light`, `dark` atau `system`) secara permanen melalui SQLite. Uji pemulihan ketiganya setelah restart.
 
 ## Phase 6–8
 - [ ] CRUD template, recurring hari tertentu/harian, archive dengan history.

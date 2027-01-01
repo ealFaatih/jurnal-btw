@@ -5,9 +5,11 @@ import { Screen } from '@/components/Screen';
 import { TabIllustration } from '@/components/TabIllustration';
 import type { TabId } from '@/i18n';
 import { useAppTheme } from '@/providers/AppThemeProvider';
+import { useProfile } from '@/providers/ProfileProvider';
 import { spacing, typography } from '@/theme';
 
 export function TabScreen({ tab }: { tab: Exclude<TabId, 'settings'> }) {
+  const { profile } = useProfile();
   const { palette } = useAppTheme();
   const { t } = useTranslation();
   const { width, height, fontScale } = useWindowDimensions();
@@ -23,6 +25,11 @@ export function TabScreen({ tab }: { tab: Exclude<TabId, 'settings'> }) {
           <Text accessibilityRole="header" style={[styles.title, { color: palette.text }]}>
             {t(`tabs.${tab}.title`)}
           </Text>
+          {tab === 'today' && profile && (
+            <Text style={[styles.greeting, { color: palette.active }]}>
+              {t('profile.greeting', { name: profile.name })}
+            </Text>
+          )}
           <Text style={[styles.body, { color: palette.secondaryText }]}>
             {t(`tabs.${tab}.description`)}
           </Text>
@@ -49,5 +56,6 @@ const styles = StyleSheet.create({
   compactArtwork: { width: '40%', maxWidth: 216 },
   copy: { flexShrink: 1, maxWidth: 300, gap: spacing.sm },
   title: { ...typography.title, textAlign: 'center' },
+  greeting: { ...typography.section, textAlign: 'center' },
   body: { ...typography.body, textAlign: 'center' },
 });

@@ -8,6 +8,7 @@ import { I18nextProvider, useTranslation } from 'react-i18next';
 import { TabIcon, TabLabel } from '@/components/TabItem';
 import { createAppI18n, type TabId } from '@/i18n';
 import { AppThemeProvider, useAppTheme } from '@/providers/AppThemeProvider';
+import { ProfileProvider, useProfile } from '@/providers/ProfileProvider';
 import { spacing } from '@/theme';
 
 const routes = {
@@ -27,13 +28,16 @@ export default function RootLayout() {
   return (
     <I18nextProvider i18n={i18n}>
       <AppThemeProvider>
-        <AppTabs />
+        <ProfileProvider>
+          <AppTabs />
+        </ProfileProvider>
       </AppThemeProvider>
     </I18nextProvider>
   );
 }
 
 function AppTabs() {
+  const { profile } = useProfile();
   const { palette } = useAppTheme();
   const { t } = useTranslation();
   const { bottom } = useSafeAreaInsets();
@@ -59,25 +63,30 @@ function AppTabs() {
         },
         tabBarIconStyle: { width: 48, height: 32 },
       }}>
-      {Object.entries(routes).map(([route, tab]) => {
-        const title = t(`tabs.${tab}.title`);
-        return (
-          <Tabs.Screen
-            key={route}
-            name={route}
-            options={{
-              title,
-              tabBarAccessibilityLabel: title,
-              tabBarIcon: ({ focused, color }) => (
-                <TabIcon tab={tab} focused={focused} color={color} />
-              ),
-              tabBarLabel: ({ focused, color }) => (
-                <TabLabel focused={focused} color={color} title={title} />
-              ),
-            }}
-          />
-        );
-      })}
+      <Tabs.Protected guard={!profile} redirectTo={{ name: 'index' }}>
+        <Tabs.Screen name="onboarding" options={{ tabBarStyle: { display: 'none' } }} />
+      </Tabs.Protected>
+      <Tabs.Protected guard={!!profile} redirectTo={{ name: 'onboarding' }}>
+        {Object.entries(routes).map(([route, tab]) => {
+          const title = t(`tabs.${tab}.title`);
+          return (
+            <Tabs.Screen
+              key={route}
+              name={route}
+              options={{
+                title,
+                tabBarAccessibilityLabel: title,
+                tabBarIcon: ({ focused, color }) => (
+                  <TabIcon tab={tab} focused={focused} color={color} />
+                ),
+                tabBarLabel: ({ focused, color }) => (
+                  <TabLabel focused={focused} color={color} title={title} />
+                ),
+              }}
+            />
+          );
+        })}
+      </Tabs.Protected>
     </Tabs>
   );
 }

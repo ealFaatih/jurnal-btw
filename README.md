@@ -20,6 +20,14 @@ Jurnal Btw adalah aplikasi manajemen kehidupan pribadi Android yang menggabungka
 - Financial Tracker: khusus pengeluaran, dengan kategori yang dapat dikelola, grafik distribusi kategori, serta rekap harian, pekanan (Senin–Minggu), bulanan, dan tahunan. Nominal tersimpan sebagai bilangan bulat rupiah positif.
 - Profil lokal, pengingat lokal, pengaturan bahasa/tema, ekspor/impor backup lokal.
 
+### Phase 4.4 — Onboarding dan Profil Lokal (selesai)
+
+Pemilik proyek mengonfirmasi seluruh pengujian melalui Expo Go pada Redmi Note 11 lulus tanpa kendala. Pengujian mencakup validasi nama, onboarding, bahasa dan tema, sapaan, edit profil, Back, keyboard, scroll, rotasi, safe area, ukuran teks, TalkBack dan Reload. [Hasil uji Android](docs/TASKS.md#uji-profil-android)
+
+Sesi baru dimulai dengan layar selamat datang. Pilih bahasa dan tampilan, isi nama panggilan, lalu tekan **Mulai** untuk membuka **Hari ini**. Aplikasi memangkas spasi di kedua ujung nama dan menerima 1–40 karakter Unicode. Ubah sapaan melalui **Pengaturan → Profil Lokal → Simpan nama**.
+
+Profil hanya ada di memori perangkat selama sesi berjalan. Reload penuh menghapus nama, membaca ulang bahasa HP dan mengembalikan tema ke **Ikuti Sistem**. Phase 5 akan menyimpan profil, bahasa dan tema melalui SQLite. Gunakan data fiktif untuk uji perangkat.
+
 ### Phase 4.3 — Bahasa aplikasi (selesai)
 
 Buka **Pengaturan → Bahasa Aplikasi** atau **Settings → Application Language**, lalu pilih **Bahasa Indonesia** atau **English**. Judul, deskripsi, navigasi, pengaturan tema, dan label aksesibilitas langsung mengikuti pilihan baru. Tab aktif dan tema tetap terjaga.
@@ -46,7 +54,7 @@ Pemilik proyek mengonfirmasi **10/10 pengujian lulus** melalui Expo Go pada Redm
 
 ### Phase 4.1 selesai — Design System & Navigation
 
-Jurnal Btw membuka tab **Hari ini** saat dijalankan dari root proyek. Tab aktif memakai penanda hijau dan label tebal.
+Setelah profil dibuat, tab pertama adalah **Hari ini**. Tab aktif memakai penanda hijau dan label tebal.
 
 | Indonesia | English | Rute |
 |---|---|---|
@@ -80,7 +88,7 @@ Pemilik proyek mengonfirmasi kedua pengujian melalui Expo Go di Redmi Note 11 da
 | Android First Launch Test | Lulus | Teks **Jurnal Btw** muncul saat aplikasi pertama dibuka. |
 | Reload Test | Lulus | Teks **Jurnal Btw** tetap tampil setelah memilih **Reload**. |
 
-### Uji Phase 4.3 dengan Expo Go Android
+### Uji Phase 4.4 dengan Expo Go Android
 
 Gunakan Node.js 24 LTS dan npm 11. Pastikan Expo Go di HP mendukung SDK 58. Pilih Android dan SDK 58 di [halaman resmi Expo Go](https://expo.dev/go?device=true&platform=android&sdkVersion=58).
 
@@ -88,12 +96,13 @@ Gunakan Node.js 24 LTS dan npm 11. Pastikan Expo Go di HP mendukung SDK 58. Pili
 2. Hubungkan komputer dan HP ke jaringan Wi-Fi yang sama.
 3. Jalankan `npm.cmd start` dan biarkan terminal terbuka.
 4. Buka Expo Go di Android, pilih **Scan QR code**, lalu pindai kode QR di terminal.
-5. Periksa bahasa awal sesuai bahasa perangkat. Buka tab kelima → **Bahasa Aplikasi / Application Language** lalu pilih bahasa lain. Pastikan label dan deskripsi langsung berubah di tab yang sama.
-6. Kunjungi kelima tab dalam kedua bahasa. Cocokkan judul dengan tabel rute di atas. Periksa deskripsi, indikator aktif dan nama **Jurnal Btw**. Tekan Back Android dari tab lain untuk kembali ke Hari ini / Today.
-7. Pilih Mode Gelap lalu ganti bahasa. Cek indikator tema, ikon, ilustrasi dan label pilihan. Ulangi dengan Mode Terang dan Ikuti Sistem. Ubah tema HP untuk memeriksa respons Ikuti Sistem.
-8. Perbesar ukuran teks dan putar HP ke posisi mendatar lalu tegak. Periksa label panjang, safe area dan scroll sampai pilihan terakhir. Dengan TalkBack, periksa nama tab, judul grup dan status radio yang dipilih dalam kedua bahasa.
-9. Setelah aplikasi terbuka, putuskan jaringan sebentar lalu ganti bahasa. Sambungkan kembali sebelum Reload penuh di Expo Go. Bahasa awal harus kembali mengikuti perangkat dan tema kembali ke Ikuti Sistem. Jika memungkinkan, pilih bahasa HP selain Indonesia atau Inggris dan lakukan Reload untuk menguji fallback English.
-10. Catat model HP, versi Android dan Expo Go jika tersedia, serta hasil setiap langkah. Kembalikan pengaturan HP yang diubah untuk pengujian. Tekan `Ctrl+C` di terminal untuk menghentikan Metro.
+5. Pastikan onboarding mengikuti bahasa dan tema HP. Coba nama kosong, spasi saja dan 41 huruf. Pastikan validasi tampil. Ketik nama fiktif `  Orbit 7  `. Ganti bahasa dan tampilan sebelum menekan **Mulai / Get Started**. Periksa sapaan **Orbit 7** di Hari ini dan pastikan Back tidak membuka onboarding.
+6. Buka Pengaturan → Profil Lokal. Coba simpan spasi saja dan periksa bahwa nama di Hari ini masih sama. Simpan `X-42`, lalu periksa perubahan sapaan. Uji juga tombol selesai di keyboard. [Checklist Android](docs/TASKS.md#uji-profil-android)
+7. Kunjungi kelima tab dalam kedua bahasa. Cocokkan judul dengan tabel rute di atas. Periksa deskripsi, indikator aktif dan nama **Jurnal Btw**. Tekan Back Android dari tab lain untuk kembali ke Hari ini / Today.
+8. Pilih Mode Gelap lalu ganti bahasa. Cek indikator tema, ikon, ilustrasi dan label pilihan. Ulangi dengan Mode Terang dan Ikuti Sistem. Ubah tema HP untuk memeriksa respons Ikuti Sistem.
+9. Perbesar ukuran teks dan putar HP ke posisi mendatar lalu tegak. Periksa label panjang, safe area dan scroll sampai pilihan terakhir. Dengan TalkBack, periksa nama tab, judul grup dan status radio yang dipilih dalam kedua bahasa.
+10. Setelah aplikasi terbuka, putuskan jaringan sebentar lalu ganti bahasa. Sambungkan kembali sebelum Reload penuh di Expo Go. Onboarding harus muncul lagi dengan kolom nama kosong. Bahasa awal harus kembali mengikuti perangkat dan tema kembali ke Ikuti Sistem. Jika memungkinkan, pilih bahasa HP selain Indonesia atau Inggris dan lakukan Reload untuk menguji fallback English.
+11. Catat model HP, versi Android dan Expo Go jika tersedia, serta hasil setiap langkah. Kembalikan pengaturan HP yang diubah untuk pengujian. Tekan `Ctrl+C` di terminal untuk menghentikan Metro.
 
 Jika QR terbaca tetapi aplikasi gagal terhubung, periksa apakah Wi-Fi mengizinkan komunikasi antarperangkat dan akses Node.js di firewall jaringan privat. Untuk memulai ulang dengan cache Metro baru, jalankan `npm.cmd start -- --clear`.
 
@@ -102,7 +111,7 @@ Periksa fondasi dari root proyek dengan PowerShell.
 ```powershell
 npm.cmd run typecheck
 npm.cmd run lint
-node --test tests/localization.test.mjs
+node --test tests/localization.test.mjs tests/profile.test.mjs
 npm.cmd ls --all
 npx.cmd expo install --check
 npx.cmd --yes expo-doctor@1.21.9
@@ -111,6 +120,14 @@ npx.cmd --yes expo-doctor@1.21.9
 ## English
 
 Jurnal Btw is an offline-first Android personal life management app combining recurring routine checklists, dated journal entries and an expense-only Financial Tracker with day, week, month and year summaries. It uses an on-device database, local profile, local reminders, Indonesian/English UI, light/dark themes and local backup/restore. The project owner will create the logo in Figma. The GitHub repository is public. Keep private device data out of Git. APK distribution is intended without requiring Play Store publication, with a zero additional cost target.
+
+### Phase 4.4 — Onboarding and Local Profile (complete)
+
+The project owner confirmed that all checks passed in Expo Go on a Redmi Note 11 and reported no issues. Tests covered name validation, onboarding, language and theme selection, greetings, profile edits, Android Back, keyboard, scrolling, rotation, safe areas, text sizing, TalkBack and Reload. [Device test results](CHANGELOG.md#phase-44-android-device-tests)
+
+Start a session by choosing your language and appearance and entering a display name. **Get Started** opens Today with a personal greeting. Names accept 1–40 Unicode code points after trimming. Edit the name in **Settings → Local Profile → Save name**. Use fictional data for testing.
+
+A full reload clears the in-memory profile and restores the device language and system theme. Phase 5 will persist the profile and both preferences through SQLite.
 
 ### Phase 4.3 — Bilingual localization (complete)
 
@@ -126,7 +143,7 @@ The project owner confirmed **10/10 tests passed** in Expo Go on a Redmi Note 11
 
 ### Phase 4.1 complete — Design System & Navigation
 
-Today is the initial screen. A green indicator and bold label mark the selected tab.
+Today opens after onboarding. A green indicator and bold label mark the selected tab.
 
 The project owner confirmed that all eight checks passed in Expo Go on a Redmi Note 11. The tests covered navigation across all five tabs, the active tab indicator, Android Back, Reload, Light Mode, Dark Mode, text size and screen rotation.
 
@@ -136,7 +153,7 @@ The project owner confirmed that both the Android First Launch Test and the Relo
 
 ### Android quick start
 
-Use Node.js 24 LTS, npm 11 and Expo Go for SDK 58. From the project root, run `npm ci` after cloning, then `npm start`. Connect both devices to the same Wi-Fi network and scan the QR code in Expo Go. Check all five tabs in both languages, TalkBack labels, Android Back, large text, rotation and all three appearance modes. Change the language offline after launch, reconnect, then reload to check the session reset. The app icon is a temporary Expo asset.
+Use Node.js 24 LTS, npm 11 and Expo Go for SDK 58. From the project root, run `npm ci` after cloning, then `npm start`. Connect both devices to the same Wi-Fi network and scan the QR code in Expo Go. Complete onboarding with a fictional name, edit it in Settings, then check all five tabs in both languages, TalkBack labels, Android Back, large text, rotation and all three appearance modes. Change the language offline after launch, reconnect, then reload to check the session reset. The app icon is a temporary Expo asset.
 
 ## Technology stack
 

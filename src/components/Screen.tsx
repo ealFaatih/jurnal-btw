@@ -6,14 +6,17 @@ import { expo } from '../../app.json';
 import { useAppTheme } from '@/providers/AppThemeProvider';
 import { spacing, typography } from '@/theme';
 
-export function Screen({ children }: PropsWithChildren) {
+export function Screen({ children, standalone = false }: PropsWithChildren<{ standalone?: boolean }>) {
   const { palette } = useAppTheme();
 
   return (
     <SafeAreaView
-      edges={['top', 'left', 'right']}
+      edges={standalone ? ['top', 'left', 'right', 'bottom'] : ['top', 'left', 'right']}
       style={[styles.screen, { backgroundColor: palette.background }]}>
-      <ScrollView contentContainerStyle={styles.page}>
+      <ScrollView
+        contentContainerStyle={styles.page}
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled">
         <Text style={[typography.brand, { color: palette.active }]}>{expo.name}</Text>
         {children}
       </ScrollView>

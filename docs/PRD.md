@@ -1,6 +1,8 @@
 # Product Requirements Document — Jurnal Btw
 Target v1.0.0
 
+**Tahapan FR-01.** Phase 4.4 menyediakan satu profil lokal selama sesi. Pengguna memilih bahasa dan tema, memasukkan nama, lalu membuka Hari ini. Pengguna dapat mengganti nama melalui Pengaturan. Reload penuh memulai sesi kosong. Phase 5 mencakup penyimpanan dan pemulihan profil melalui SQLite untuk memenuhi kriteria setelah restart.
+
 ## 1. Tujuan dan batasan
 Aplikasi Android untuk mengelola kegiatan rutin, jurnal pribadi, dan pengeluaran. Penggunaan offline-first dengan profil nama lokal, tanpa login akun online, server, hosting atau domain. APK dapat dibagikan langsung kepada teman; instalasi terpisah memiliki data independen. Repository GitHub Public hanya menyimpan source code, dokumentasi, dan data uji fiktif. Target biaya tambahan Rp0; tidak ada publikasi Play Store wajib.
 
