@@ -71,6 +71,16 @@ Buka Pengaturan → Bahasa Aplikasi (Settings → Application Language). Gunakan
 - Setelah profil dibuat, tampilkan lima tab dengan Hari ini sebagai tujuan pertama. Pertahankan ejaan nama panggilan dalam sapaan. Tombol Back dari tab lain kembali ke Hari ini.
 - Pengaturan → Profil Lokal memakai tombol **Simpan nama / Save name**. Nama baru berlaku setelah validasi berhasil. Profil dan preferensi direset saat Reload penuh sampai integrasi SQLite pada Phase 5.
 
+### Phase 4.5 — Lima layar utama
+
+- `TabScreen` memakai judul tab dan tombol **Lihat contoh** khusus mode pengembangan. Setiap tab data mulai kosong dan memiliki pilihan contoh sendiri. Saat mode contoh aktif, tampilkan label **Contoh fiktif** dan keterangan penyimpanan di atas halaman serta label di setiap kartu. Sumber contoh tetap berada di `src/preview/samples.ts`.
+- Hari ini menampilkan sapaan dan tanggal HP. Kartu progres biru memakai cincin hijau untuk contoh. Tampilkan tanda pisah saat target atau riwayat belum tersedia. **Kelola rutinitas** membuka jadwal baca-saja.
+- Jurnal mengelompokkan catatan menurut tanggal kejadian. Setiap baris menampilkan kategori, judul dan waktu pencatatan lokal. Gunakan `Disclosure` untuk membuka isi di bawah judul.
+- Keuangan menampilkan satu periode aktif dan satuan IDR bulat. Filter hari, pekan Senin–Minggu, bulan dan tahun mengubah seluruh bagian laporan. Batang kategori disertai nama dan nominal. Periode kosong menampilkan Rp0 serta penjelasan pada grafik dan daftar.
+- Statistik menampilkan streak harian dan per kegiatan, nilai saat ini dan terpanjang, persentase tujuh hari, serta kalender mulai Senin. Simbol dan label mendampingi warna. Pada ruang sempit atau skala teks besar, tampilkan tanggal dan status sebagai daftar.
+- Pengaturan mempertahankan formulir profil serta pilihan bahasa dan tema. Tampilkan pengingat, pencadangan dan pemulihan dengan status **Belum tersedia**. Bagian informasi memakai identitas dari konfigurasi aplikasi.
+- `Panel`, `Row`, `Meter`, `Disclosure` dan `Planned` menyatukan tampilan dan status aksesibilitas. Semua aksi yang memerlukan data permanen berstatus nonaktif. Diagram dilengkapi nilai teks.
+
 ## Flow utama
 - Onboarding: nama lokal, pilihan bahasa/tema → Today. Jelaskan bahwa data berada di perangkat.
 - Rutinitas: Today → Manage → Create/Edit → pilih Daily atau weekdays → reminder opsional → Save. Arsip meminta konfirmasi, jelaskan histori akan tetap ada.

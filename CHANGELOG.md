@@ -1,5 +1,30 @@
 # Changelog — Jurnal Btw
 
+## Unreleased — Phase 4.5 main application screens complete
+
+### Added
+- Today shows a personal greeting, the device date, daily progress, a read-only checklist, the current streak and an expandable routine schedule.
+- Journal groups entries by event date. Expand an entry to read the body and check the category and local recording time.
+- Finance switches between daily, Monday–Sunday, monthly and yearly expense views. Each sample period shows matching integer IDR totals, category bars and transactions.
+- Statistics shows daily and per-activity streaks, a weekly completion chart and a calendar with a list layout for narrow screens or larger text.
+- Settings retains profile editing, language and appearance controls. It now shows reminder, backup and restore availability, the app name, version and session information.
+
+### Scope
+- Each data tab starts empty. Development builds offer independent, explicitly labeled fictional previews. Pending actions are marked unavailable. The session profile and preferences still reset on Reload. SQLite persistence remains planned for Phase 5.
+
+### Verification
+- Verified baseline `6be9fc1` on main, origin/main and GitHub. Type checking, lint, the npm tree and Expo SDK compatibility passed. Expo Doctor passed 20/20 checks.
+- All 13 Node tests passed in each of three time zones. A React simulation with mocked native components and Expo TabRouter passed 12 scenarios, 684 renders and 84 Back actions. The minimum tested text contrast was 4.81:1 across both themes.
+- Metro served the Expo Go manifest and Android bundle with HTTP 200.
+- Repeated type checking, lint, npm dependency and Expo SDK checks before commit. Expo Doctor passed 20/20 checks. All 13 Node tests passed in each of three time zones.
+- A separate React simulation with mocked native components verified preview isolation in 32 scenarios across the four data tabs, both languages, both themes and development mode on and off.
+
+### Phase 4.5 Android device tests
+
+The project owner reported that Phase 4.5 testing went smoothly overall in Expo Go on a Redmi Note 11. The owner confirmed that Add controls and persistent record storage were unavailable as designed. Individual test outcomes were not supplied.
+
+The owner approved closing Phase 4.5 and Phase 4 (UI/UX Development), committing and pushing the changes.
+
 ## Unreleased — Phase 4.4 onboarding and local profile complete
 
 ### Added

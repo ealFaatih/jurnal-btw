@@ -5,7 +5,7 @@
 | 1 | Environment Setup | VS Code/Codex, Node/NPM, Git/GitHub, Expo Go, EAS tersedia (dilaporkan selesai). |
 | 2 | Project Planning | Delapan dokumen konsisten dan usulan teknis Jurnal Btw disetujui. |
 | 3 | Project Initialization **(selesai)** | Baseline perencanaan tersedia di Git lokal dan GitHub Public. Fondasi Expo, TypeScript dan Expo Router mempertahankan dokumentasi. Pemeriksaan paket dan kedua uji Expo Go Android lulus. |
-| 4 | UI/UX Development | **Phase 4.1 hingga 4.4 selesai.** Data uji fiktif terisolasi tetap direncanakan. |
+| 4 | UI/UX Development **(selesai)** | Phase 4.1 hingga 4.5 selesai. Pemilik proyek mengonfirmasi hasil pengujian Android dan menyetujui penutupan Phase 4. |
 | 5 | Database Implementation | SQLite services, migration, penyimpanan profil dan pengaturan termasuk pemulihan preferensi bahasa dan tema setelah restart, constraints dan test. |
 | 6 | Daily Routine Management | CRUD, recurring harian/hari tertentu, checklist/history, rollover dan idempotence. |
 | 7 | Journal & Idea Notes | CRUD catatan, tanggal kejadian dan timestamp pencatatan. |
@@ -41,6 +41,14 @@ Pemeriksaan lokal dan simulasi navigasi lulus. Pemilik proyek mengonfirmasi [12/
 Baseline `Add bilingual localization` (`5d27e82`). Onboarding, sapaan Hari ini dan penyuntingan nama di Pengaturan memakai satu profil sesi. Pemeriksaan lokal lulus. Pemilik proyek mengonfirmasi [seluruh pengujian Android lulus](TASKS.md#uji-profil-android) melalui Expo Go pada Redmi Note 11 dan menyetujui commit serta push.
 
 Reload penuh memulai sesi baru. Penyimpanan permanen profil, bahasa dan tema melalui SQLite dijadwalkan pada Phase 5.
+
+## Phase 4.5 — Main Application Screens (selesai)
+
+Baseline `Add onboarding and profile interface` (`6be9fc1`). Kelima tab memakai komponen dan tema bersama. Empat layar data menyediakan tampilan kosong dan contoh fiktif terisolasi untuk menguji tata letak. Pengaturan mencakup notifikasi, cadangan, pemulihan dan informasi aplikasi. Pemilik proyek mengonfirmasi [pengujian Phase 4.5](TASKS.md#uji-layar-utama-android) berjalan lancar melalui Expo Go pada Redmi Note 11. Tombol tambah dan penyimpanan data fitur masih dinonaktifkan sesuai rancangan.
+
+Pemilik proyek menyetujui penutupan Phase 4.5 dan Phase 4 — UI/UX Development, commit serta push. Penyimpanan permanen profil, bahasa dan tema melalui SQLite dijadwalkan pada Phase 5.
+
+Logika rutinitas, jurnal, statistik, dan pengeluaran mengikuti jadwal Phase 6–9.
 
 ## Persiapan rilis
 

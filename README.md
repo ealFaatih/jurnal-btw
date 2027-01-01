@@ -20,6 +20,18 @@ Jurnal Btw adalah aplikasi manajemen kehidupan pribadi Android yang menggabungka
 - Financial Tracker: khusus pengeluaran, dengan kategori yang dapat dikelola, grafik distribusi kategori, serta rekap harian, pekanan (Senin–Minggu), bulanan, dan tahunan. Nominal tersimpan sebagai bilangan bulat rupiah positif.
 - Profil lokal, pengingat lokal, pengaturan bahasa/tema, ekspor/impor backup lokal.
 
+### Phase 4.5 — Lima layar utama (selesai)
+
+**Phase 4 — UI/UX Development selesai.** Pemilik proyek mengonfirmasi bahwa pengujian Phase 4.5 secara keseluruhan berjalan lancar melalui Expo Go pada Redmi Note 11. Tombol tambah dan penyimpanan data fitur masih dinonaktifkan sesuai lingkup fase ini. [Catatan pengujian perangkat](docs/TASKS.md#uji-layar-utama-android)
+
+Setelah onboarding, Hari ini menampilkan sapaan dan tanggal lokal. Jurnal, Keuangan, dan Statistik dimulai dengan tampilan kosong. Pengaturan tetap mengelola profil, bahasa, dan tampilan selama sesi. Bagian Tentang aplikasi membaca nama dan versi dari `app.json`.
+
+Di Expo Go dalam mode pengembangan, tekan **Lihat contoh** pada salah satu dari empat tab data. Label **Contoh fiktif** menandai data rekaan pada tab tersebut. Tanggal acuan contoh adalah `2026-02-22`. Tanggal di bawah sapaan tetap mengikuti HP. Tekan **Tutup contoh** untuk kembali ke tampilan kosong. Setiap tab memiliki pilihan sendiri.
+
+Gunakan **Kelola rutinitas** untuk melihat rancangan jadwal dan buka detail catatan contoh di Jurnal. Empat filter Keuangan mengubah rentang, total IDR, grafik kategori, dan daftar pengeluaran secara bersamaan. Kalender Statistik memakai daftar tanggal jika ruang sempit atau teks besar.
+
+Checklist contoh hanya bisa dibaca. Kontrol berlabel **Belum tersedia** dinonaktifkan. Penyimpanan permanen profil, bahasa, dan tema melalui SQLite dijadwalkan pada Phase 5. [Checklist pengujian Android](docs/TASKS.md#uji-layar-utama-android)
+
 ### Phase 4.4 — Onboarding dan Profil Lokal (selesai)
 
 Pemilik proyek mengonfirmasi seluruh pengujian melalui Expo Go pada Redmi Note 11 lulus tanpa kendala. Pengujian mencakup validasi nama, onboarding, bahasa dan tema, sapaan, edit profil, Back, keyboard, scroll, rotasi, safe area, ukuran teks, TalkBack dan Reload. [Hasil uji Android](docs/TASKS.md#uji-profil-android)
@@ -88,6 +100,10 @@ Pemilik proyek mengonfirmasi kedua pengujian melalui Expo Go di Redmi Note 11 da
 | Android First Launch Test | Lulus | Teks **Jurnal Btw** muncul saat aplikasi pertama dibuka. |
 | Reload Test | Lulus | Teks **Jurnal Btw** tetap tampil setelah memilih **Reload**. |
 
+### Uji Phase 4.5 dengan Expo Go Android
+
+Ikuti langkah koneksi Expo Go di bawah. Setelah membuat profil fiktif `Orbit 7`, uji [setiap layar](docs/TASKS.md#uji-layar-utama-android) dalam kondisi kosong dan contoh. Periksa keempat periode Keuangan, buka dan tutup detail Jurnal, lalu periksa kalender dengan ukuran teks besar. Catat hasil, model HP, serta versi Android dan Expo Go jika tersedia.
+
 ### Uji Phase 4.4 dengan Expo Go Android
 
 Gunakan Node.js 24 LTS dan npm 11. Pastikan Expo Go di HP mendukung SDK 58. Pilih Android dan SDK 58 di [halaman resmi Expo Go](https://expo.dev/go?device=true&platform=android&sdkVersion=58).
@@ -111,7 +127,7 @@ Periksa fondasi dari root proyek dengan PowerShell.
 ```powershell
 npm.cmd run typecheck
 npm.cmd run lint
-node --test tests/localization.test.mjs tests/profile.test.mjs
+node --test tests/localization.test.mjs tests/profile.test.mjs tests/screens.test.mjs
 npm.cmd ls --all
 npx.cmd expo install --check
 npx.cmd --yes expo-doctor@1.21.9
@@ -120,6 +136,14 @@ npx.cmd --yes expo-doctor@1.21.9
 ## English
 
 Jurnal Btw is an offline-first Android personal life management app combining recurring routine checklists, dated journal entries and an expense-only Financial Tracker with day, week, month and year summaries. It uses an on-device database, local profile, local reminders, Indonesian/English UI, light/dark themes and local backup/restore. The project owner will create the logo in Figma. The GitHub repository is public. Keep private device data out of Git. APK distribution is intended without requiring Play Store publication, with a zero additional cost target.
+
+### Phase 4.5 — Main Application Screens (complete)
+
+**Phase 4 — UI/UX Development is complete.** The project owner reported that Phase 4.5 testing went smoothly overall in Expo Go on a Redmi Note 11. Add controls and persistent record storage remain unavailable by design. [Android test summary](CHANGELOG.md#phase-45-android-device-tests)
+
+Today shows the session greeting and local date. All four data tabs start empty. In an Expo Go development session, tap **Show sample** on each tab to inspect labeled **Fictional sample** cards anchored to `2026-02-22`. Tap **Hide sample** to return to the empty view. The switch is local to each tab and hidden in production.
+
+Explore the read-only routine schedule, expand journal entries, change the four expense periods, and inspect the activity chart and calendar. Actions labeled **Unavailable** are disabled. Settings keeps profile, language and appearance controls active and shows the app version. SQLite persistence is scheduled for Phase 5. [Android checklist](docs/TASKS.md#uji-layar-utama-android)
 
 ### Phase 4.4 — Onboarding and Local Profile (complete)
 

@@ -1,61 +1,75 @@
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { createContext, useContext, useState, type PropsWithChildren, type ReactNode } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/Screen';
-import { TabIllustration } from '@/components/TabIllustration';
 import type { TabId } from '@/i18n';
 import { useAppTheme } from '@/providers/AppThemeProvider';
-import { useProfile } from '@/providers/ProfileProvider';
-import { spacing, typography } from '@/theme';
+import { radius, spacing, typography } from '@/theme';
 
-export function TabScreen({ tab }: { tab: Exclude<TabId, 'settings'> }) {
-  const { profile } = useProfile();
+const PreviewContext = createContext(false);
+
+export function usePreview() {
+  return useContext(PreviewContext);
+}
+
+type TabProps = PropsWithChildren<{ tab: Exclude<TabId, 'settings'>; intro?: ReactNode }>;
+
+export function TabScreen({ tab, intro, children }: TabProps) {
   const { palette } = useAppTheme();
   const { t } = useTranslation();
-  const { width, height, fontScale } = useWindowDimensions();
-  const landscape = width > height && width >= 600 && fontScale <= 1.3;
+  const [preview, setPreview] = useState(false);
 
   return (
     <Screen>
-      <View style={[styles.content, landscape && styles.horizontal]}>
-        <View style={[styles.artwork, landscape && styles.compactArtwork]} aria-hidden>
-          <TabIllustration tab={tab} />
-        </View>
-        <View style={styles.copy}>
-          <Text accessibilityRole="header" style={[styles.title, { color: palette.text }]}>
+      <View style={styles.content}>
+        <View style={styles.heading}>
+          <Text accessibilityRole="header" style={[typography.title, { color: palette.text }]}>
             {t(`tabs.${tab}.title`)}
           </Text>
-          {tab === 'today' && profile && (
-            <Text style={[styles.greeting, { color: palette.active }]}>
-              {t('profile.greeting', { name: profile.name })}
-            </Text>
+          {__DEV__ && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ expanded: preview }}
+              onPress={() => setPreview(!preview)}
+              style={({ pressed }) => [
+                styles.toggle,
+                { backgroundColor: pressed || preview ? palette.selectedSurface : palette.surface,
+                  borderColor: palette.active },
+              ]}>
+              <Text style={[typography.caption, { color: palette.active, fontWeight: '700' }]}>
+                {t(preview ? 'hide' : 'show')}
+              </Text>
+            </Pressable>
           )}
-          <Text style={[styles.body, { color: palette.secondaryText }]}>
-            {t(`tabs.${tab}.description`)}
-          </Text>
         </View>
+        {intro}
+        {preview && (
+          <Text accessibilityLiveRegion="polite" style={[typography.body, { color: palette.active }]}>
+            {t('preview')} · {t('sampleHint')}
+          </Text>
+        )}
+        <PreviewContext.Provider value={preview}>{children}</PreviewContext.Provider>
       </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  content: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: spacing.lg,
-    paddingTop: spacing.lg,
-    paddingBottom: spacing.xxl,
-  },
-  horizontal: {
+  content: { paddingTop: spacing.sm, paddingBottom: spacing.xl, gap: spacing.md },
+  heading: {
     flexDirection: 'row',
-    paddingVertical: spacing.md,
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
   },
-  artwork: { width: '100%', maxWidth: 272, aspectRatio: 280 / 196 },
-  compactArtwork: { width: '40%', maxWidth: 216 },
-  copy: { flexShrink: 1, maxWidth: 300, gap: spacing.sm },
-  title: { ...typography.title, textAlign: 'center' },
-  greeting: { ...typography.section, textAlign: 'center' },
-  body: { ...typography.body, textAlign: 'center' },
+  toggle: {
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    minHeight: 48,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+  },
 });

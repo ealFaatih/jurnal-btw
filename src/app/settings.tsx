@@ -1,7 +1,9 @@
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { expo } from '../../app.json';
 import { AppPreferences } from '@/components/AppPreferences';
+import { Copy, Panel, Planned } from '@/components/Panel';
 import { ProfileForm } from '@/components/ProfileForm';
 import { Screen } from '@/components/Screen';
 import { TabIllustration } from '@/components/TabIllustration';
@@ -27,6 +29,18 @@ export default function SettingsScreen() {
         </View>
         <ProfileForm />
         <AppPreferences />
+        <Panel title={t('more.notifications')}>
+          <Planned title={t('more.reminders')} />
+        </Panel>
+        <Panel title={t('more.data')}>
+          <Planned title={t('more.backup')} />
+          <Planned title={t('more.restore')} />
+        </Panel>
+        <Panel title={t('more.about')}>
+          <Copy variant="section">{expo.name}</Copy>
+          <Copy tone="secondaryText">{t('more.version', { version: expo.version })}</Copy>
+          <Copy>{t('more.session')}</Copy>
+        </Panel>
       </View>
     </Screen>
   );

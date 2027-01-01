@@ -144,9 +144,45 @@ Pemilik proyek mengonfirmasi seluruh pengujian melalui Expo Go pada Redmi Note 1
 - [x] Jalankan `node --test --test-reporter=spec tests/localization.test.mjs tests/profile.test.mjs`. Empat tes lokalisasi dan tiga tes profil lulus. Node memberi peringatan `MODULE_TYPELESS_PACKAGE_JSON` saat membaca modul TypeScript.
 - [x] Catat persetujuan pengguna untuk commit `Add onboarding and profile interface` dan push ke `origin/main`.
 
-## Lanjutan Phase 4 dan Phase 5
+## Phase 4.5 — Main Application Screens (selesai)
 
-- [ ] Siapkan layout fitur sesuai rancangan pada tahap selanjutnya.
+- [x] Verifikasi baseline `6be9fc1` di `main`, `origin/main` dan GitHub dengan workspace awal bersih.
+- [x] Lengkapi lima tab, keadaan kosong, kontrol nonaktif, pratinjau fiktif per tab dan komponen bersama. Gunakan kamus id/en dan token Light/Dark.
+- [x] Pisahkan contoh dari profil sesi. Jadwal, catatan, laporan pengeluaran dan statistik memakai contoh baca-saja. Filter dan detail hanya mengubah tampilan.
+- [x] Jalankan `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd ls --all`, `npx.cmd expo install --check` dan `npx.cmd --yes expo-doctor@1.21.9`. Semua lulus, termasuk 20/20 pemeriksaan Expo Doctor.
+- [x] Jalankan `node --test --test-reporter=spec tests/localization.test.mjs tests/profile.test.mjs tests/screens.test.mjs` di Asia/Jakarta, America/Los_Angeles dan Pacific/Kiritimati. Sebanyak 13/13 tes lulus per zona. Enam tes layar mencakup tanggal, format lokal, kalender, data pengeluaran, progres dan jurnal.
+- [x] Jalankan simulasi React dan Expo TabRouter melalui `node -` dengan input serta komponen native simulasi. Lulus 12 skenario, 684 render dan 84 aksi Back. Cakupan meliputi onboarding, edit nama, bahasa, tema, lima tab, keadaan kosong, buka/tutup contoh, jadwal, detail, empat periode serta visibilitas tombol contoh saat `__DEV__` bernilai false.
+- [x] Hitung kontras 10 pasangan warna teks per tema melalui `node -`. Minimum 4,81:1 untuk kedua tema.
+- [x] Jalankan Metro lokal melalui `npx.cmd expo start --go --localhost --port 8095`. Manifest Expo Go dan bundle Android HTTP 200. Bundle memuat kelima layar, label contoh, onboarding dan provider profil.
+
+### Uji layar utama Android
+
+Pemilik proyek mengonfirmasi bahwa pengujian Phase 4.5 melalui Expo Go pada Redmi Note 11 berjalan lancar secara keseluruhan. Pengguna juga mengonfirmasi tombol tambah dan penyimpanan data fitur masih dinonaktifkan sesuai lingkup fase ini. Hasil individual tiap langkah belum dilaporkan.
+
+### Verifikasi akhir Phase 4
+
+- [x] Jalankan kembali `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd ls --all`, `npx.cmd expo install --check` dan `npx.cmd --yes expo-doctor@1.21.9`. Semua lulus, termasuk 20/20 pemeriksaan Expo Doctor.
+- [x] Jalankan `node --test --test-reporter=spec tests/*.test.mjs` dengan `TZ` Asia/Jakarta, America/Los_Angeles dan Pacific/Kiritimati. Semua 13 tes lulus di setiap zona. Node menampilkan peringatan `MODULE_TYPELESS_PACKAGE_JSON` saat memuat TypeScript.
+- [x] Periksa ulang isolasi melalui `node -` dengan React dan komponen native simulasi. Sebanyak 32 skenario mencakup empat tab data, dua bahasa, dua tema dan dua nilai `__DEV__`. Tampilan awal kosong, contoh berlabel saat dibuka di mode pengembangan dan tampilan kembali kosong saat ditutup. Mode produksi simulasi menyembunyikan tombol contoh.
+- [x] Catat persetujuan pengguna untuk menyelesaikan Phase 4.5 dan Phase 4 — UI/UX Development, commit `Build main application screens` serta push ke `origin/main`.
+
+### Panduan uji ulang layar utama
+
+Gunakan [Expo Go](../README.md#uji-phase-45-dengan-expo-go-android) dan nama fiktif untuk pengujian ulang. Daftar berikut berisi langkah dan hasil yang diharapkan.
+
+- Uji onboarding dan validasi. Periksa nama serta tanggal lokal di Hari ini. Empat tab data mulai kosong. Progres dan streak tanpa riwayat tidak menunjukkan keberhasilan.
+- Tekan **Lihat contoh** di Hari ini. Periksa label fiktif, progres 2/3 (67%), checklist baca-saja, streak dan **Kelola rutinitas**. Buka dan tutup jadwal.
+- Buka tab Jurnal. Pastikan contoh harus diaktifkan tersendiri. Periksa dua entri pada satu tanggal, judul, kategori, jam pencatatan serta buka/tutup isi catatan.
+- Periksa Keuangan kosong dengan total Rp0. Aktifkan contoh dan pilih Hari, Pekan, Bulan, Tahun. Harapkan Rp40.000, Rp80.000, Rp100.000 dan Rp160.000. Cocokkan tanggal, grafik dan riwayat.
+- Di Statistik, periksa streak harian dan kegiatan, nilai saat ini dan terpanjang, grafik Senin–Minggu, status kalender dan legenda. Bandingkan hari terakhir dengan progres 67%.
+- Tutup contoh di tiap tab. Pastikan data fiktif hilang dan tampilan kosong kembali. Periksa juga setelah Reload penuh dan onboarding ulang.
+- Di Pengaturan, edit nama, ganti bahasa dan tema, lalu periksa sapaan, tab aktif dan informasi versi. Uji Bahasa Indonesia dan English, Mode Terang, Mode Gelap serta Ikuti Sistem.
+- Pastikan kontrol **Belum tersedia** untuk penambahan data, pengingat, cadangan dan pemulihan tetap nonaktif. Periksa bahwa aplikasi tidak meminta izin atau membuka pemilih file.
+- Uji Back Android, gulir, rotasi, safe area, keyboard dan teks besar. Periksa perubahan kalender menjadi daftar jika ruang terbatas.
+- Uji TalkBack untuk judul, status centang, kontrol nonaktif, detail, periode terpilih dan status tiap tanggal. Coba ganti bahasa tanpa internet setelah aplikasi dimuat.
+
+## Phase 5 — Fondasi database (direncanakan)
+
 - [ ] Implementasikan SQLite migrations, profile/settings, typed data access dan test.
 - [ ] Phase 5 — simpan profil lokal, bahasa (`id` atau `en`) dan tema (`light`, `dark` atau `system`) secara permanen melalui SQLite. Uji pemulihan ketiganya setelah restart.
 
