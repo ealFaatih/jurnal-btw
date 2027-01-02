@@ -6,7 +6,7 @@
 | 2 | Project Planning | Delapan dokumen konsisten dan usulan teknis Jurnal Btw disetujui. |
 | 3 | Project Initialization **(selesai)** | Baseline perencanaan tersedia di Git lokal dan GitHub Public. Fondasi Expo, TypeScript dan Expo Router mempertahankan dokumentasi. Pemeriksaan paket dan kedua uji Expo Go Android lulus. |
 | 4 | UI/UX Development **(selesai)** | Phase 4.1 hingga 4.5 selesai. Pemilik proyek mengonfirmasi hasil pengujian Android dan menyetujui penutupan Phase 4. |
-| 5 | Database Implementation | SQLite services, migration, penyimpanan profil dan pengaturan termasuk pemulihan preferensi bahasa dan tema setelah restart, constraints dan test. |
+| 5 | Database Implementation **(berjalan)** | SQLite services, migration, penyimpanan profil dan pengaturan termasuk pemulihan preferensi bahasa dan tema setelah restart, constraints dan test. |
 | 6 | Daily Routine Management | CRUD, recurring harian/hari tertentu, checklist/history, rollover dan idempotence. |
 | 7 | Journal & Idea Notes | CRUD catatan, tanggal kejadian dan timestamp pencatatan. |
 | 8 | Streak & Statistics | Daily/activity streak, progress, longest/current, calendar history. |
@@ -49,6 +49,10 @@ Baseline `Add onboarding and profile interface` (`6be9fc1`). Kelima tab memakai 
 Pemilik proyek menyetujui penutupan Phase 4.5 dan Phase 4 — UI/UX Development, commit serta push. Penyimpanan permanen profil, bahasa dan tema melalui SQLite dijadwalkan pada Phase 5.
 
 Logika rutinitas, jurnal, statistik, dan pengeluaran mengikuti jadwal Phase 6–9.
+
+## Phase 5.1 — SQLite Database Foundation (selesai)
+
+Baseline `Build main application screens` (`959aa30`). [Skema v1](DATABASE.md#skema-v1) mencakup delapan tabel lokal kosong. Pemeriksaan lokal mencakup migrasi atomik, integritas, rollback, pembukaan ulang dan regresi Phase 4. Pengguna mengonfirmasi [uji Expo Go pada Redmi Note 11](TASKS.md#uji-sqlite-android) berjalan lancar dan menyetujui penutupan Phase 5.1. Phase 5.2 belum dimulai. Profil, bahasa dan tema tetap berlaku selama sesi.
 
 ## Persiapan rilis
 

@@ -5,6 +5,7 @@ import { useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 
+import { DatabaseGate } from '@/components/DatabaseGate';
 import { TabIcon, TabLabel } from '@/components/TabItem';
 import { createAppI18n, type TabId } from '@/i18n';
 import { AppThemeProvider, useAppTheme } from '@/providers/AppThemeProvider';
@@ -28,9 +29,11 @@ export default function RootLayout() {
   return (
     <I18nextProvider i18n={i18n}>
       <AppThemeProvider>
-        <ProfileProvider>
-          <AppTabs />
-        </ProfileProvider>
+        <DatabaseGate>
+          <ProfileProvider>
+            <AppTabs />
+          </ProfileProvider>
+        </DatabaseGate>
       </AppThemeProvider>
     </I18nextProvider>
   );

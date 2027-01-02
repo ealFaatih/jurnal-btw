@@ -1,5 +1,18 @@
 # Changelog — Jurnal Btw
 
+## Unreleased — Phase 5.1 SQLite database foundation (complete)
+
+### Added
+- Installed expo-sqlite 58.0.20 for Expo SDK 58. A dedicated connection enables and verifies foreign keys before opening the app.
+- Added an atomic schema v1 migration with eight empty STRICT tables, five explicit indexes and three triggers. The schema protects routine history, local calendar dates, UTC timestamps and positive safe integer IDR amounts.
+- Added bilingual startup, retry and unsupported-version messages. Unknown schemas and failed migrations stop startup without resetting the database. Sample data stays isolated. Profile and preferences remain session-only.
+
+### Verification
+- Verified baseline `959aa30` on main, origin/main and GitHub. Type checking, lint, npm dependency tree and Expo compatibility passed. Expo Doctor passed 20/20 checks.
+- All 24 tests passed in three time zones. Eleven database tests exercised SQLite 3.53.3 through a Node adapter, including transaction rollback, repeat initialization, integrity and reopening a temporary file.
+- Twelve startup simulations passed with mocked native components, hooks and Expo connection opening. Metro served the Expo Go manifest and Android bundle with HTTP 200. The project owner reported that Phase 5.1 testing went smoothly overall in Expo Go on a Redmi Note 11. The report covers the test session as a whole.
+- npm audit reported six moderate and three high findings in existing dependencies. The lockfile adds only expo-sqlite and await-lock. The production dependency tree retained five moderate and three high findings. The high findings involve node-forge in Expo tooling and domutils through css-select in the SVG dependency tree. The app uses local SVG primitives. Dependency remediation awaits separate approval.
+
 ## Unreleased — Phase 4.5 main application screens complete
 
 ### Added

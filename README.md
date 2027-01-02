@@ -20,6 +20,14 @@ Jurnal Btw adalah aplikasi manajemen kehidupan pribadi Android yang menggabungka
 - Financial Tracker: khusus pengeluaran, dengan kategori yang dapat dikelola, grafik distribusi kategori, serta rekap harian, pekanan (Senin–Minggu), bulanan, dan tahunan. Nominal tersimpan sebagai bilangan bulat rupiah positif.
 - Profil lokal, pengingat lokal, pengaturan bahasa/tema, ekspor/impor backup lokal.
 
+### Phase 5.1 — Fondasi SQLite (selesai)
+
+Saat aplikasi dibuka, Expo SQLite menyiapkan [delapan tabel lokal](docs/DATABASE.md#skema-v1) di `jurnal-btw.db` sebelum onboarding. Inisialisasi tidak mengisi data contoh. Profil, bahasa dan tema masih berlaku selama sesi. Reload penuh tetap memulai onboarding baru.
+
+Pemilik proyek mengonfirmasi pengujian Phase 5.1 melalui Expo Go pada Redmi Note 11 berjalan lancar secara keseluruhan. Pengguna melaporkan hasil secara umum tanpa rincian per langkah.
+
+Untuk menguji ulang, jalankan `npm.cmd start` lalu pindai QR dengan Expo Go untuk Android SDK 58. Gunakan nama fiktif, periksa kelima tab, lakukan Reload dan buka ulang proyek. [Panduan uji SQLite](docs/TASKS.md#uji-sqlite-android) mencakup penanganan error. Jangan menghapus data aplikasi jika inisialisasi gagal.
+
 ### Phase 4.5 — Lima layar utama (selesai)
 
 **Phase 4 — UI/UX Development selesai.** Pemilik proyek mengonfirmasi bahwa pengujian Phase 4.5 secara keseluruhan berjalan lancar melalui Expo Go pada Redmi Note 11. Tombol tambah dan penyimpanan data fitur masih dinonaktifkan sesuai lingkup fase ini. [Catatan pengujian perangkat](docs/TASKS.md#uji-layar-utama-android)
@@ -127,7 +135,7 @@ Periksa fondasi dari root proyek dengan PowerShell.
 ```powershell
 npm.cmd run typecheck
 npm.cmd run lint
-node --test tests/localization.test.mjs tests/profile.test.mjs tests/screens.test.mjs
+node --test --test-reporter=spec tests/*.test.mjs
 npm.cmd ls --all
 npx.cmd expo install --check
 npx.cmd --yes expo-doctor@1.21.9
@@ -136,6 +144,12 @@ npx.cmd --yes expo-doctor@1.21.9
 ## English
 
 Jurnal Btw is an offline-first Android personal life management app combining recurring routine checklists, dated journal entries and an expense-only Financial Tracker with day, week, month and year summaries. It uses an on-device database, local profile, local reminders, Indonesian/English UI, light/dark themes and local backup/restore. The project owner will create the logo in Figma. The GitHub repository is public. Keep private device data out of Git. APK distribution is intended without requiring Play Store publication, with a zero additional cost target.
+
+### Phase 5.1 — SQLite Database Foundation (complete)
+
+Expo SQLite opens `jurnal-btw.db` and validates the eight-table schema before onboarding. New databases start empty. Profile, language and theme remain in memory for the session. Run `npm start`, scan the QR code in Expo Go, use a fictional name, check the tabs, reload and reopen the project. Keep app data intact if startup fails.
+
+Run `node --test --test-reporter=spec tests/*.test.mjs` on Node.js 24. The database tests run the migration against real SQLite through a Node adapter in memory and in a temporary file. The project owner reported that Phase 5.1 testing went smoothly overall in Expo Go on a Redmi Note 11. The report covers the test session as a whole.
 
 ### Phase 4.5 — Main Application Screens (complete)
 
@@ -185,7 +199,7 @@ The Android foundation uses React Native, Expo, TypeScript and Expo Router. Expo
 
 Use `useTranslation()` for system copy and `useFormatters()` from `src/i18n` for dates and integer IDR amounts. A calendar date (`YYYY-MM-DD`) keeps its day across time zones. A JavaScript `Date` represents an instant displayed in the device time zone. Run `node --test tests/localization.test.mjs` with Node.js 24 to check fallback, dictionary keys and formatting.
 
-The planned feature stack includes Expo SQLite, Expo Notifications, Expo File System, Expo Document Picker and Expo Sharing. Development uses Git, GitHub, Codex, VS Code, Markdown and Expo Go. Use a development build where needed. EAS Build depends on free quota availability, with local Android builds as the fallback.
+Expo SQLite provides local storage. The planned feature stack includes Expo Notifications, Expo File System, Expo Document Picker and Expo Sharing. Development uses Git, GitHub, Codex, VS Code, Markdown and Expo Go. Use a development build where needed. EAS Build depends on free quota availability, with local Android builds as the fallback.
 
 ## Documentation / Dokumentasi
 

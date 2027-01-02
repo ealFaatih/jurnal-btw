@@ -1,6 +1,12 @@
 import type { ThemePreference } from '@/preferences/theme';
 
 export const en = {
+  database: {
+    loading: 'Opening local storage…',
+    failed: 'Could not open local storage. Try again without clearing app data.',
+    unsupported: 'This database requires a compatible version of Jurnal Btw. Keep your app data and check for updates.',
+    retry: 'Try again',
+  },
   profile: {
     welcome: 'Welcome',
     session: 'Your profile stays on this device for this session only. Reloading starts a new session.',

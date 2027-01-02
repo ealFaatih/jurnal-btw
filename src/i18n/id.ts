@@ -1,6 +1,12 @@
 import type { en } from './en';
 
 export const id: typeof en = {
+  database: {
+    loading: 'Membuka penyimpanan lokal…',
+    failed: 'Penyimpanan lokal gagal dibuka. Coba lagi tanpa menghapus data aplikasi.',
+    unsupported: 'Database ini membutuhkan versi Jurnal Btw yang sesuai. Jangan hapus data aplikasi. Periksa pembaruan aplikasi.',
+    retry: 'Coba lagi',
+  },
   profile: {
     welcome: 'Selamat datang',
     session: 'Profil hanya ada di perangkat ini selama sesi berjalan. Muat ulang aplikasi untuk memulai kembali.',

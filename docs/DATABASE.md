@@ -1,16 +1,16 @@
 # Database Design — Jurnal Btw
-Rancangan SQLite (belum migration yang dijalankan)
+Phase 5.1 selesai. Skema SQLite v1 lulus pengujian lokal. Pemilik proyek mengonfirmasi pengujian Phase 5.1 melalui Expo Go pada Redmi Note 11 berjalan lancar secara keseluruhan. Pengguna melaporkan hasil secara umum tanpa rincian per langkah.
 
 ## Prinsip
 Gunakan Expo SQLite; foreign keys aktif, parameterized queries, transaksi, migrations berversi. Pisahkan UI, business logic dan data access. Tanggal kalender lokal disimpan sebagai TEXT ISO YYYY-MM-DD; timestamp sebagai UTC ISO 8601. Jangan membentuk tanggal lokal dengan memotong timestamp UTC. Seluruh data disimpan di perangkat pengguna.
 
-## Logical schema
-PK = primary key, FK = foreign key. Nama dan tipe berikut adalah rancangan yang akan diwujudkan dan diuji sebelum implementasi.
+## Skema v1
+PK = primary key, FK = foreign key. Delapan tabel `STRICT` dibuat kosong oleh [migrasi](../src/database/migrations.ts). Profil dan preferensi masih berada di memori sesi. Aplikasi belum menulis data fitur atau contoh ke database.
 
 | Table | Fields (conceptual) | Constraint / fungsi |
 |---|---|---|
-| profile | id INTEGER PK, name TEXT | Satu profil lokal; bukan login. |
-| settings | key TEXT PK, value TEXT | Language, theme, preferences, metadata generation. |
+| profile | id INTEGER PK, name TEXT | Maksimal satu profil dengan id = 1. Nama wajib berisi karakter bermakna, maksimal 40 code point. |
+| settings | key TEXT PK, value TEXT | Key wajib unik. Nilai language dibatasi ke id/en dan theme ke light/dark/system. Key lain tersedia untuk preferensi dan metadata. |
 | routines | id INTEGER PK, created_at TEXT, archived_at TEXT nullable | Identitas tetap dari template. |
 | routine_versions | id INTEGER PK, routine_id FK, title TEXT, description TEXT nullable, effective_from TEXT, effective_until TEXT nullable, weekdays_mask INTEGER, reminder_time TEXT nullable | Interval efektif [from, until); tidak overlap per routine; mask 1–127, Senin bit 0. Reminder HH:mm lokal. |
 | daily_tasks | id INTEGER PK, routine_id FK, version_id FK, local_date TEXT, title_snapshot TEXT, completed_at TEXT nullable | UNIQUE(routine_id, local_date); version harus milik routine terkait; null berarti belum selesai. |
@@ -18,7 +18,25 @@ PK = primary key, FK = foreign key. Nama dan tipe berikut adalah rancangan yang 
 | expense_categories | id INTEGER PK, name TEXT, archived_at TEXT nullable | Arsip tidak menghapus pengeluaran historis; nama non-kosong. |
 | expenses | id INTEGER PK, category_id FK, amount_idr INTEGER, expense_date TEXT, note TEXT nullable, created_at TEXT, updated_at TEXT | CHECK amount_idr > 0; validasi integer aman; category_id wajib. |
 
-Rancangan index mencakup daily_tasks(local_date), routine_versions(routine_id,effective_from), journal_entries(local_date), expenses(expense_date), dan expenses(category_id,expense_date). FK menggunakan pembatasan deletion agar riwayat tidak ikut terhapus. Jangan simpan total periode atau streak redundan.
+Lima index eksplisit mencakup daily_tasks(local_date), routine_versions(routine_id,effective_from), journal_entries(local_date), expenses(expense_date), dan expenses(category_id,expense_date). FK memakai `ON DELETE RESTRICT` agar riwayat tidak ikut terhapus. Jangan simpan total periode atau streak redundan.
+
+## Inisialisasi dan migrasi
+
+1. [Service](../src/database/service.ts) membuka `jurnal-btw.db` di direktori default Expo SQLite. Pemanggilan bersamaan menunggu satu koneksi khusus. UI menunggu inisialisasi sebelum menampilkan onboarding.
+2. Aktifkan dan baca kembali `PRAGMA foreign_keys` pada koneksi tersebut sebelum transaksi. Setiap koneksi tambahan di masa depan juga harus mengaktifkannya sendiri.
+3. Ambil kunci tulis dengan `BEGIN IMMEDIATE`, lalu baca `PRAGMA user_version`. Versi 0 harus kosong. Versi 1 harus cocok dengan definisi objek di `sqlite_schema`. Tolak versi lain, skema asing dan skema parsial. Jangan menghapus file atau menurunkan versi.
+4. Jalankan langkah yang belum diterapkan. Periksa definisi hasil dan tulis versi di transaksi yang sama. Periksa `PRAGMA foreign_key_check` sebelum commit. Jika terjadi kegagalan, batalkan transaksi, tutup koneksi yang gagal dan tampilkan pesan lokal tanpa rincian SQL atau data.
+5. Pertahankan SQL migrasi yang telah dirilis, termasuk formatnya karena validasi membandingkan teks definisi. Perubahan skema perlu langkah baru beserta definisi hasil dan uji upgrade dari file versi sebelumnya. Gunakan binding untuk nilai runtime. Hanya SQL internal dan nomor langkah migrasi yang membentuk perintah DDL dan PRAGMA.
+
+## Risiko dan keputusan teknis Phase 5.1
+
+- Dua FK terpisah masih mengizinkan versi milik rutinitas lain. Pasangan `(routine_id, version_id)` merujuk ke `UNIQUE(routine_id, id)` pada routine_versions. Keunikan per rutinitas dan tanggal mencegah duplikat.
+- Index tanggal mulai tidak mencegah interval tumpang tindih. Dua trigger memeriksa INSERT dan UPDATE, termasuk interval tanpa akhir. Batas akhir eksklusif boleh sama dengan awal versi berikutnya. Trigger ketiga menjaga created_at jurnal saat edit.
+- SQLite dapat menerima tanggal semu atau menghasilkan NULL untuk tanggal invalid. CHECK membandingkan normalisasi kalender memakai `IS`. Format lokal `YYYY-MM-DD`, pengingat `HH:mm`, timestamp UTC kanonis `YYYY-MM-DDTHH:mm:ss.sssZ` sesuai `Date.toISOString()`.
+- INTEGER SQLite lebih luas dari bilangan bulat aman JavaScript. Batas per transaksi adalah 1–9007199254740991 rupiah. Saat CRUD dibuat, validasi input sebelum binding karena SQLite bisa mengonversi teks numerik. Periksa juga rentang hasil agregasi.
+- `PRAGMA integrity_check` dijalankan dalam tes SQLite lokal. Hasil uji integritas berasal dari SQLite melalui Node.js. Gunakan data fiktif hanya pada database uji terisolasi.
+
+Bagian berikut memandu fase fitur selanjutnya. Pembuatan occurrence, perhitungan streak, CRUD dan backup belum diimplementasikan.
 
 ## Recurring dan history
 1. Inisialisasi tanggal mulai masing-masing template. Simpan versi jadwal ketika dibuat/diubah.

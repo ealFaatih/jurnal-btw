@@ -181,10 +181,50 @@ Gunakan [Expo Go](../README.md#uji-phase-45-dengan-expo-go-android) dan nama fik
 - Uji Back Android, gulir, rotasi, safe area, keyboard dan teks besar. Periksa perubahan kalender menjadi daftar jika ruang terbatas.
 - Uji TalkBack untuk judul, status centang, kontrol nonaktif, detail, periode terpilih dan status tiap tanggal. Coba ganti bahasa tanpa internet setelah aplikasi dimuat.
 
-## Phase 5 — Fondasi database (direncanakan)
+## Phase 5.1 — SQLite Database Foundation (selesai)
 
-- [ ] Implementasikan SQLite migrations, profile/settings, typed data access dan test.
-- [ ] Phase 5 — simpan profil lokal, bahasa (`id` atau `en`) dan tema (`light`, `dark` atau `system`) secara permanen melalui SQLite. Uji pemulihan ketiganya setelah restart.
+- [x] Verifikasi baseline `959aa30` di main, origin/main dan GitHub. Workspace awal bersih.
+- [x] Tinjau [risiko skema](DATABASE.md#risiko-dan-keputusan-teknis-phase-51). Jalankan `npx.cmd expo install expo-sqlite` untuk SDK 58. Paket terpasang 58.0.20.
+- [x] Buat skema v1 kosong, delapan tabel, lima index eksplisit, tiga trigger, constraints, koneksi terpusat, akses metadata bertipe, transaksi, pemeriksaan versi dan penanganan error id/en.
+- [x] Jalankan `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd ls --all`, `npx.cmd expo install --check` dan `npx.cmd --yes expo-doctor@1.21.9`. Semua lulus, termasuk 20/20 pemeriksaan Expo Doctor.
+- [x] Jalankan `node --test --test-reporter=spec tests/*.test.mjs` di Asia/Jakarta, America/Los_Angeles dan Pacific/Kiritimati. Lulus 24/24 per zona, termasuk 13 tes regresi Phase 4. Node memberi peringatan `MODULE_TYPELESS_PACKAGE_JSON`.
+- [x] Jalankan 11 tes database dengan SQLite aktual 3.53.3 dari Node.js 24.19.0. Adaptor meniru API asinkron Expo. Cakupan termasuk tabel dan index, migrasi berulang, kunci tulis, kegagalan terkontrol, rollback DDL dan versi, penolakan versi/skema asing, constraints, FK, integritas, serta pembukaan ulang file sementara. Urutan pembersihan file uji Windows diperbaiki sebelum pengujian ulang.
+- [x] Simulasikan 12 skenario melalui `node -` dengan komponen native, hook dan pembukaan koneksi Expo simulasi. Uji pemuatan, sukses, gagal lalu coba lagi, versi tak didukung, bahasa id/en dan dua tema. Metro lokal melalui `node node_modules/expo/bin/cli start --go --localhost --port 8096` menyajikan manifest Expo Go serta bundle Android HTTP 200.
+- [x] Periksa `npm.cmd audit --json`. Ada 6 temuan sedang dan 3 tinggi pada paket yang sudah ada di baseline. Lockfile hanya menambahkan expo-sqlite dan await-lock tanpa mengubah versi paket lama. Lihat [tinjauan dependensi](#tinjauan-dependensi-phase-51).
+- [x] Catat persetujuan pengguna untuk menyelesaikan Phase 5.1, commit `Initialize SQLite database` dan push ke origin/main.
+
+### Uji SQLite Android
+
+Pemilik proyek mengonfirmasi pengujian Phase 5.1 melalui Expo Go pada Redmi Note 11 berjalan lancar secara keseluruhan. Pengguna melaporkan hasil secara umum tanpa rincian per langkah.
+
+### Panduan uji ulang SQLite
+
+Gunakan Expo Go untuk SDK 58 dan data fiktif. Jalankan `npm.cmd start` di root proyek dan pindai QR. Jika menyiapkan ulang dependensi setelah clone, jalankan `npm.cmd ci` dahulu.
+
+- Buka proyek. Tunggu onboarding tanpa error. Pesan pemuatan bisa sangat singkat.
+- Buat profil fiktif `Orbit 7`. Uji lima tab, Back, perubahan nama, bahasa dan tema. Periksa label contoh dan kontrol tambah yang masih nonaktif.
+- Setelah bundle dimuat, coba navigasi tanpa internet. Sambungkan kembali ke Metro sebelum Reload.
+- Lakukan Reload penuh dua kali, lalu tutup dan buka ulang proyek. Harapkan onboarding kosong, bahasa dan tema perangkat, tanpa kegagalan migrasi atau contoh yang berubah menjadi riwayat pengguna.
+- Catat hasil aktual. Bila gagal, jangan hapus data atau ubah file SQLite. Coba **Coba lagi** jika tersedia. Laporkan pesan dan langkah pemicu tanpa data pribadi.
+
+### Tinjauan dependensi Phase 5.1
+
+Pemeriksaan akhir memakai `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd ls --all`, `npx.cmd expo install --check`, `npx.cmd --yes expo-doctor@1.21.9` (20/20) dan `node --test --test-reporter=spec tests/*.test.mjs` (24/24). Semua lulus.
+
+Audit penuh menghitung sembilan paket terdampak termasuk paket induk. `npm.cmd audit --omit=dev --json` menghitung 5 sedang dan 3 tinggi. Paket produksi npm juga mencakup alat Expo yang berjalan di komputer pengembang.
+
+| Jalur dan tingkat | Paparan pada Phase 5.1 | Opsi setelah persetujuan |
+|---|---|---|
+| expo (sedang) melalui @expo/cli dan node-forge 1.4.5 (tinggi pada node-forge) | Alat CLI dan sertifikat pengembangan. Risiko validasi sertifikat, TLS dan beban CPU saat memproses masukan eksternal. | Prioritaskan node-forge 1.5.0 atau versi perbaikan kompatibel yang lebih baru. Uji Expo Go dan penandatanganan. |
+| react-native-svg (sedang) → css-select (tinggi) → domutils (tinggi) dan css-what (sedang) | Dokumen kompleks dapat menghabiskan CPU atau stack. Aplikasi memakai elemen SVG lokal dengan properti terkontrol. Pemrosesan CSS eksternal perlu ditinjau sebelum menerima SVG dari luar. | Cari versi react-native-svg yang sesuai SDK dengan rantai parser yang mendukung domutils 4.1.0+ dan css-what 8.1.0+. Uji kompatibilitas API. |
+| expo → @expo/fingerprint → minimatch 10.2.6 (semua sedang) | Pencocokan pola jalur proyek saat build berisiko menghabiskan sumber daya atau menghasilkan kecocokan keliru. | Tinjau pembaruan Expo dan fingerprint yang mendukung versi minimatch yang diperbaiki. |
+| minimatch 11.0.22 (sedang) dan @isaacs/nonrecursive-glob-match 1.1.10 (sedang) | Jalur lint TypeScript. Paket @isaacs hanya muncul pada audit penuh. | Periksa pembaruan lockfile yang kompatibel untuk kedua paket, lalu ulangi audit dan lint. |
+
+Tiga paket tinggi berasal dari dua jalur. Tinjauan source dan dependency tree menemukan penggunaan SVG lokal serta alat Expo di komputer pengembang. Risiko tersisa perlu ditinjau sebelum memproses dokumen, sertifikat atau pola dari sumber luar. Saran npm untuk menurunkan Expo ke 52.0.49 dan react-native-svg ke 10.0.0 melintasi versi mayor. Tindak lanjut memerlukan persetujuan pemilik proyek.
+
+### Phase 5 berikutnya (belum dimulai)
+
+- [ ] Simpan profil lokal, bahasa (`id` atau `en`) dan tema (`light`, `dark` atau `system`) secara permanen melalui SQLite. Uji pemulihan ketiganya setelah restart.
 
 ## Phase 6–8
 - [ ] CRUD template, recurring hari tertentu/harian, archive dengan history.
@@ -196,7 +236,7 @@ Gunakan [Expo Go](../README.md#uji-phase-45-dengan-expo-go-android) dan nama fik
 
 ## Phase 9: Financial Tracker
 - [x] Konfirmasi Financial Tracker khusus pengeluaran, nominal IDR bulat positif, pekan Senin–Minggu, kategori yang dapat dikelola, grafik, dan navigasi.
-- [ ] Implementasi expenses + expense_categories migrations dan CRUD.
+- [ ] Implementasikan CRUD pada tabel expenses dan expense_categories yang disiapkan di Phase 5.1.
 - [ ] Validasi nominal integer rupiah positif dan tanggal transaksi.
 - [ ] Rekap hari, pekan, bulan, tahun + navigasi periode sebelumnya/berikutnya.
 - [ ] Grafik distribusi kategori dan riwayat dengan filter yang sama.
