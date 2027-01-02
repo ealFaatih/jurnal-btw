@@ -20,6 +20,10 @@ Jurnal Btw adalah aplikasi manajemen kehidupan pribadi Android yang menggabungka
 - Financial Tracker: khusus pengeluaran, dengan kategori yang dapat dikelola, grafik distribusi kategori, serta rekap harian, pekanan (Senin–Minggu), bulanan, dan tahunan. Nominal tersimpan sebagai bilangan bulat rupiah positif.
 - Profil lokal, pengingat lokal, pengaturan bahasa/tema, ekspor/impor backup lokal.
 
+### Audit dependensi setelah Phase 5.1
+
+Tiga dependensi transitif diperbarui pada lockfile. Audit penuh turun dari sembilan menjadi tujuh paket terdampak, dengan lima sedang dan dua tinggi. Expo SDK 58 tetap digunakan. Pemilik proyek mengonfirmasi regresi Expo Go di Redmi Note 11 berjalan lancar setelah `npm.cmd start -- --clear`. Evaluasi ulang dijadwalkan pada Phase 11 dan sebelum build APK. [Tinjauan risiko dan mitigasi](docs/TASKS.md#verifikasi-keamanan-setelah-phase-51)
+
 ### Phase 5.1 — Fondasi SQLite (selesai)
 
 Saat aplikasi dibuka, Expo SQLite menyiapkan [delapan tabel lokal](docs/DATABASE.md#skema-v1) di `jurnal-btw.db` sebelum onboarding. Inisialisasi tidak mengisi data contoh. Profil, bahasa dan tema masih berlaku selama sesi. Reload penuh tetap memulai onboarding baru.
@@ -144,6 +148,10 @@ npx.cmd --yes expo-doctor@1.21.9
 ## English
 
 Jurnal Btw is an offline-first Android personal life management app combining recurring routine checklists, dated journal entries and an expense-only Financial Tracker with day, week, month and year summaries. It uses an on-device database, local profile, local reminders, Indonesian/English UI, light/dark themes and local backup/restore. The project owner will create the logo in Figma. The GitHub repository is public. Keep private device data out of Git. APK distribution is intended without requiring Play Store publication, with a zero additional cost target.
+
+### Dependency review after Phase 5.1
+
+Three transitive lockfile updates reduced the full audit count from nine to seven affected packages. Both audits report five moderate and two high findings. The project uses Expo SDK 58. The owner confirmed that Expo Go regression testing on a Redmi Note 11 went smoothly after `npm.cmd start -- --clear`. Security reviews are scheduled for Phase 11 and again before the APK build. [Risk assessment and mitigations in Indonesian](docs/TASKS.md#verifikasi-keamanan-setelah-phase-51)
 
 ### Phase 5.1 — SQLite Database Foundation (complete)
 

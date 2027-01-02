@@ -209,6 +209,8 @@ Gunakan Expo Go untuk SDK 58 dan data fiktif. Jalankan `npm.cmd start` di root p
 
 ### Tinjauan dependensi Phase 5.1
 
+Catatan historis berikut menggambarkan kondisi sebelum perbaikan. [Hasil verifikasi terbaru](#verifikasi-keamanan-setelah-phase-51) mencakup paparan pada Android.
+
 Pemeriksaan akhir memakai `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd ls --all`, `npx.cmd expo install --check`, `npx.cmd --yes expo-doctor@1.21.9` (20/20) dan `node --test --test-reporter=spec tests/*.test.mjs` (24/24). Semua lulus.
 
 Audit penuh menghitung sembilan paket terdampak termasuk paket induk. `npm.cmd audit --omit=dev --json` menghitung 5 sedang dan 3 tinggi. Paket produksi npm juga mencakup alat Expo yang berjalan di komputer pengembang.
@@ -221,6 +223,64 @@ Audit penuh menghitung sembilan paket terdampak termasuk paket induk. `npm.cmd a
 | minimatch 11.0.22 (sedang) dan @isaacs/nonrecursive-glob-match 1.1.10 (sedang) | Jalur lint TypeScript. Paket @isaacs hanya muncul pada audit penuh. | Periksa pembaruan lockfile yang kompatibel untuk kedua paket, lalu ulangi audit dan lint. |
 
 Tiga paket tinggi berasal dari dua jalur. Tinjauan source dan dependency tree menemukan penggunaan SVG lokal serta alat Expo di komputer pengembang. Risiko tersisa perlu ditinjau sebelum memproses dokumen, sertifikat atau pola dari sumber luar. Saran npm untuk menurunkan Expo ke 52.0.49 dan react-native-svg ke 10.0.0 melintasi versi mayor. Tindak lanjut memerlukan persetujuan pemilik proyek.
+
+## Verifikasi keamanan setelah Phase 5.1
+
+**Status selesai.** Pengguna menyetujui penutupan Security Audit & Dependency Remediation. Tujuh paket terdampak tetap dalam pemantauan.
+
+Baseline `3870921` (`Initialize SQLite database`). Setelah pengguna menjalankan `npm.cmd audit fix`, perubahan awal terbatas pada `package-lock.json`. Perbandingan seluruh entri dengan Git dan versi yang terpasang mengonfirmasi tiga pembaruan transitif.
+
+| Paket | Sebelum | Sesudah | Jalur |
+|---|---|---|---|
+| node-forge | 1.4.5 | 1.7.0 | Expo CLI dan @expo/code-signing-certificates |
+| minimatch | 11.0.22 | 11.0.33 | @typescript-eslint/typescript-estree |
+| @isaacs/nonrecursive-glob-match | 1.1.10 | 1.1.15 | minimatch pada jalur lint |
+
+Versi dependensi langsung tetap sesuai baseline, termasuk Expo 58.1.5, React Native 0.88.2, React 19.3.0, TypeScript 6.0.3, Expo Router 58.1.2 dan Expo SQLite 58.0.20.
+
+| Perintah | Hasil verifikasi |
+|---|---|
+| `npm.cmd audit` | 9 → 7 paket, sedang 6 → 5, tinggi 3 → 2, kritis 0. Exit 1. |
+| `npm.cmd audit --omit=dev` | 8 → 7 paket, sedang 5, tinggi 3 → 2, kritis 0. Exit 1. |
+| `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd ls --all` | Lulus |
+| `npx.cmd expo install --check`, `npx.cmd expo-doctor` | Kompatibel, 20/20 lulus |
+| `node --test tests/*.test.mjs` | 24/24 lulus, termasuk 11 tes SQLite melalui Node.js |
+
+### Risiko tersisa
+
+Jumlah audit mencakup paket induk. Kedua laporan mencantumkan tujuh paket yang sama. Tingkat pada paket induk mengikuti risiko dependensinya.
+
+| Jalur terpasang | Tingkat menurut npm | Paparan dan mitigasi |
+|---|---|---|
+| react-native-svg 15.16.0 → css-select 5.2.2 → domutils 3.2.2 dan css-what 6.2.2 | Tinggi pada css-select dan domutils, sedang pada react-native-svg dan css-what | Dokumen lebar atau dalam dapat menghabiskan CPU atau stack. Selector CSS berbahaya bisa memicu kegagalan parser atau injeksi pada konsumen tertentu. Kode aplikasi menggambar ikon dan ilustrasi dengan elemen SVG lokal. Pertahankan sumber lokal dan tinjau ulang sebelum menerima XML, SVG atau CSS eksternal. |
+| expo 58.1.5 → @expo/fingerprint 0.22.0 → minimatch 10.2.6 | Sedang pada ketiganya | Fingerprinting memakai pola file proyek saat pengembangan dan build. Pola berbahaya dapat memperberat pemrosesan atau mencocokkan jalur keliru. Opsi bawaan fingerprint memakai level optimasi 1. Jalur amplifikasi memerlukan level minimal 2. Tinjau perubahan pola ignore dan gunakan sumber proyek tepercaya. |
+
+Ekspor JavaScript Android lokal melalui `npx.cmd expo export --platform android --no-bytecode --no-minify --source-maps` dengan direktori sementara di `.expo` berhasil. Pemeriksaan 1.341 sumber pada source map menemukan react-native-svg serta expo-sqlite. Jumlah sumber untuk css-select, domutils, css-what, @expo/fingerprint dan minimatch masing-masing nol. Cakupan pemeriksaan ini terbatas pada bundle JavaScript hasil ekspor. Pengujian perangkat dicatat terpisah.
+
+**Opsi perbaikan setelah persetujuan.** Pada saat pemeriksaan, react-native-svg 15.16.2 masih meminta css-select ^5.1.0. Jalur ini membatasi domutils ke 3.x dan css-what ke 6.x. Pantau rilis SVG yang sesuai Expo SDK dan mendukung parser yang sudah diperbaiki. css-select 7 menerima domutils 4.1.0 dan css-what 8.1.0. Periksa versi aktual pada lockfile sebelum menguji ulang. [Advisory domutils](https://github.com/advisories/GHSA-42h4-gpjh-8xhf) dan [css-what](https://github.com/advisories/GHSA-2xp8-p559-r942).
+
+@expo/fingerprint 0.22.0 meminta minimatch ^10.2.6. Pantau rilis Expo yang mendukung minimatch 11.0.8 atau lebih baru untuk kedua temuan. Ulangi audit, pemeriksaan Expo dan uji Android setelah pembaruan. npm mengusulkan downgrade mayor ke Expo 52.0.49 dan react-native-svg 10.0.0 melalui opsi paksa. Proyek mempertahankan SDK 58 dan versi SVG yang ditentukan SDK. [Advisory amplifikasi](https://github.com/advisories/GHSA-g3hv-75wg-m249) dan [pencocokan pola](https://github.com/advisories/GHSA-c859-jr93-m5j4).
+
+### Regresi Android setelah audit
+
+Pengguna mengonfirmasi pengujian regresi dengan lockfile baru melalui Expo Go di Redmi Note 11 setelah menjalankan `npm.cmd start -- --clear`. Pengujian secara keseluruhan berjalan lancar tanpa kendala yang dilaporkan. Konfirmasi mencakup sesi secara umum.
+
+#### Panduan pengujian ulang
+
+Gunakan data fiktif di Expo Go yang mendukung SDK 58. Daftar ini memuat langkah uji untuk pengulangan berikutnya.
+
+- [ ] Jalankan `npm.cmd start -- --clear` dari root proyek, pindai QR dan periksa onboarding serta pembukaan SQLite.
+- [ ] Buat profil fiktif `Orbit 7`, cek sapaan, edit profil lalu periksa sapaan baru.
+- [ ] Kunjungi kelima tab. Periksa ikon SVG, ilustrasi, tab aktif dan tombol Back.
+- [ ] Ganti bahasa Indonesia dan English. Uji Mode Terang, Mode Gelap dan Ikuti Sistem.
+- [ ] Buka dan tutup contoh pada empat tab data. Periksa grafik dan pastikan data contoh tetap berlabel.
+- [ ] Setelah aplikasi dimuat, uji navigasi saat offline. Sambungkan kembali ke Metro sebelum Reload.
+- [ ] Reload penuh dua kali lalu tutup dan buka ulang proyek. Harapkan onboarding kosong dan inisialisasi SQLite lancar. Catat pesan kegagalan jika muncul dan pertahankan data aplikasi.
+
+### Evaluasi keamanan terjadwal
+
+- [ ] Phase 11 — Jalankan audit penuh dan `npm.cmd audit --omit=dev`. Bandingkan hasil dengan tujuh paket di atas. Tinjau jalur SVG, pola file Expo, perubahan sumber masukan dan ketersediaan pembaruan kompatibel. Ulangi pemeriksaan Expo, tes otomatis dan regresi Android setelah perbaikan.
+- [ ] Sebelum build APK Phase 12 — Ulangi kedua audit pada lockfile kandidat rilis. Periksa bundle Android dan catat versi, tingkat risiko, mitigasi serta keputusan kelayakan build berdasarkan paparan aktual.
 
 ### Phase 5 berikutnya (belum dimulai)
 

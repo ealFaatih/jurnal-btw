@@ -12,8 +12,8 @@
 | 8 | Streak & Statistics | Daily/activity streak, progress, longest/current, calendar history. |
 | 9 | Financial Tracker | CRUD expense/categories, laporan empat periode, grafik dan tes boundary/totals. |
 | 10 | Privacy, Notifications & Backup | Local reminders, permission handling, backup/restore seluruh modul; App Lock opsional jika disetujui. |
-| 11 | Testing & Debugging | Regression, offline/restart, migration, tanggal, money, dua bahasa/tema, restore, native reminder dan device testing. |
-| 12 | Build APK | EAS preview APK bila kuota gratis tersedia atau Android local build; install dan uji upgrade di HP; rilis file hanya setelah verifikasi. |
+| 11 | Testing & Debugging | Evaluasi ulang [risiko dependensi](TASKS.md#risiko-tersisa), regresi, offline/restart, migrasi, tanggal, nominal, dua bahasa/tema, restore, pengingat lokal dan uji perangkat. |
+| 12 | Build APK | Ulangi audit keamanan pada lockfile kandidat rilis sebelum build APK. Gunakan EAS preview APK bila kuota gratis tersedia atau build Android lokal. Instal dan uji upgrade di HP. Bagikan APK setelah verifikasi. |
 
 ## Workflow setiap milestone
 Diskusi kebutuhan → persetujuan → implementasi kecil oleh Codex → test → review diff & rahasia → update TASKS/CHANGELOG → commit deskriptif → push setelah persetujuan. Jangan lanjut fase tanpa verifikasi. Jangan force push.

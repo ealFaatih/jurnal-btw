@@ -1,5 +1,13 @@
 # Changelog — Jurnal Btw
 
+## Unreleased — Security audit and dependency remediation (complete)
+
+- Verified the owner's manual `npm audit fix` against `3870921`. The lockfile updates node-forge 1.4.5 to 1.7.0, the TypeScript ESLint copy of minimatch 11.0.22 to 11.0.33 and @isaacs/nonrecursive-glob-match 1.1.10 to 1.1.15. Expo SDK 58 and all direct dependency versions match the baseline.
+- Full audit counts fell from nine to seven affected packages. Both full and production audits now flag five moderate and two high packages. The high findings affect domutils and its parent css-select. Expo fingerprinting still resolves minimatch 10.2.6.
+- Type checking, lint, npm tree validation, Expo compatibility, all 20 Expo Doctor checks and all 24 Node tests passed.
+- The owner confirmed that Android regression testing with the updated lockfile went smoothly overall in Expo Go on a Redmi Note 11 after running `npm.cmd start -- --clear`. The owner approved closing the audit milestone.
+- Scheduled a review of the [remaining risks and mitigations](docs/TASKS.md#risiko-tersisa) during Phase 11 and a fresh assessment of the release lockfile before the Phase 12 APK build.
+
 ## Unreleased — Phase 5.1 SQLite database foundation (complete)
 
 ### Added
