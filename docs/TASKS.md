@@ -175,7 +175,7 @@ Gunakan [Expo Go](../README.md#uji-phase-45-dengan-expo-go-android) dan nama fik
 - Buka tab Jurnal. Pastikan contoh harus diaktifkan tersendiri. Periksa dua entri pada satu tanggal, judul, kategori, jam pencatatan serta buka/tutup isi catatan.
 - Periksa Keuangan kosong dengan total Rp0. Aktifkan contoh dan pilih Hari, Pekan, Bulan, Tahun. Harapkan Rp40.000, Rp80.000, Rp100.000 dan Rp160.000. Cocokkan tanggal, grafik dan riwayat.
 - Di Statistik, periksa streak harian dan kegiatan, nilai saat ini dan terpanjang, grafik Senin–Minggu, status kalender dan legenda. Bandingkan hari terakhir dengan progres 67%.
-- Tutup contoh di tiap tab. Pastikan data fiktif hilang dan tampilan kosong kembali. Periksa juga setelah Reload penuh dan onboarding ulang.
+- Tutup contoh di tiap tab. Pastikan data fiktif hilang dan tampilan kosong kembali. Periksa juga setelah Reload penuh dengan nama yang sudah tersimpan.
 - Di Pengaturan, edit nama, ganti bahasa dan tema, lalu periksa sapaan, tab aktif dan informasi versi. Uji Bahasa Indonesia dan English, Mode Terang, Mode Gelap serta Ikuti Sistem.
 - Pastikan kontrol **Belum tersedia** untuk penambahan data, pengingat, cadangan dan pemulihan tetap nonaktif. Periksa bahwa aplikasi tidak meminta izin atau membuka pemilih file.
 - Uji Back Android, gulir, rotasi, safe area, keyboard dan teks besar. Periksa perubahan kalender menjadi daftar jika ruang terbatas.
@@ -204,7 +204,7 @@ Gunakan Expo Go untuk SDK 58 dan data fiktif. Jalankan `npm.cmd start` di root p
 - Buka proyek. Tunggu onboarding tanpa error. Pesan pemuatan bisa sangat singkat.
 - Buat profil fiktif `Orbit 7`. Uji lima tab, Back, perubahan nama, bahasa dan tema. Periksa label contoh dan kontrol tambah yang masih nonaktif.
 - Setelah bundle dimuat, coba navigasi tanpa internet. Sambungkan kembali ke Metro sebelum Reload.
-- Lakukan Reload penuh dua kali, lalu tutup dan buka ulang proyek. Harapkan onboarding kosong, bahasa dan tema perangkat, tanpa kegagalan migrasi atau contoh yang berubah menjadi riwayat pengguna.
+- Lakukan Reload penuh dua kali, lalu tutup dan buka ulang proyek. Harapkan pemulihan profil yang sudah disimpan, bahasa dan tema perangkat, tanpa kegagalan migrasi atau contoh yang berubah menjadi riwayat pengguna.
 - Catat hasil aktual. Bila gagal, jangan hapus data atau ubah file SQLite. Coba **Coba lagi** jika tersedia. Laporkan pesan dan langkah pemicu tanpa data pribadi.
 
 ### Tinjauan dependensi Phase 5.1
@@ -275,16 +275,62 @@ Gunakan data fiktif di Expo Go yang mendukung SDK 58. Daftar ini memuat langkah 
 - [ ] Ganti bahasa Indonesia dan English. Uji Mode Terang, Mode Gelap dan Ikuti Sistem.
 - [ ] Buka dan tutup contoh pada empat tab data. Periksa grafik dan pastikan data contoh tetap berlabel.
 - [ ] Setelah aplikasi dimuat, uji navigasi saat offline. Sambungkan kembali ke Metro sebelum Reload.
-- [ ] Reload penuh dua kali lalu tutup dan buka ulang proyek. Harapkan onboarding kosong dan inisialisasi SQLite lancar. Catat pesan kegagalan jika muncul dan pertahankan data aplikasi.
+- [ ] Reload penuh dua kali lalu tutup dan buka ulang proyek. Harapkan pemulihan nama terakhir dan inisialisasi SQLite lancar. Catat pesan kegagalan jika muncul dan pertahankan data aplikasi.
 
 ### Evaluasi keamanan terjadwal
 
 - [ ] Phase 11 — Jalankan audit penuh dan `npm.cmd audit --omit=dev`. Bandingkan hasil dengan tujuh paket di atas. Tinjau jalur SVG, pola file Expo, perubahan sumber masukan dan ketersediaan pembaruan kompatibel. Ulangi pemeriksaan Expo, tes otomatis dan regresi Android setelah perbaikan.
 - [ ] Sebelum build APK Phase 12 — Ulangi kedua audit pada lockfile kandidat rilis. Periksa bundle Android dan catat versi, tingkat risiko, mitigasi serta keputusan kelayakan build berdasarkan paparan aktual.
 
+## Phase 5.2 — Database Access Layer & Local Profile Persistence (selesai)
+
+- [x] Verifikasi baseline `1a7f587` (`Update vulnerable dependencies`) pada main, origin/main dan GitHub. Workspace awal bersih.
+- [x] Gunakan `DatabaseAccess` dan `ProfileRepository` dengan query berparameter pada skema v1. Baca profil sebelum navigasi. Buat satu profil saat onboarding dan edit melalui Pengaturan. Perbarui sapaan setelah penulisan berhasil.
+- [x] Pertahankan validasi 1–40 code point Unicode setelah trim. Tolak nama kosong, NUL dan surrogate tunggal. Tangani pengiriman ganda, kegagalan baca dan tulis, draf saat gagal, serta percobaan ulang dalam dua bahasa.
+- [x] Jalankan `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd ls --all`, `npx.cmd expo install --check` dan `npx.cmd expo-doctor`. Semua lulus termasuk 20/20 pemeriksaan Expo Doctor. Opsi TypeScript `allowImportingTsExtensions` mendukung impor validator yang sama oleh Node dan Expo.
+- [x] Jalankan `node --test --test-reporter=spec tests/*.test.mjs`. Lulus 29/29, termasuk lima tes repository baru dengan SQLite aktual melalui adaptor Node. Cakupan meliputi pembuatan, pembacaan, pengeditan, Unicode, nama invalid, duplikat, pembukaan ulang file, kegagalan baca dan tulis serta retry. Node memberi peringatan `MODULE_TYPELESS_PACKAGE_JSON`.
+- [x] Uji tambahan melalui `node -` memakai tiga proses Node terpisah dengan satu file SQLite sementara. Proses pertama membuat profil fiktif, kedua membaca dan mengganti nama, ketiga memulihkan nama baru dan memeriksa integritas serta tabel settings kosong.
+- [x] Simulasikan komponen melalui `node -` dengan hook, kontrol native dan koneksi Expo simulasi serta SQLite lokal. Empat kombinasi id/en dan terang/gelap lulus untuk loading, percobaan ulang, penolakan nama kosong, penyimpanan, ketukan ganda, sapaan dan pemulihan setelah komponen dimuat ulang.
+- [x] Jalankan `node node_modules/expo/bin/cli start --go --localhost --port 8096`. Manifest Expo Go SDK 58 dan bundle Android HTTP 200. Bundle memuat query profil dan pesan penyimpanan kedua bahasa.
+- [x] Ulangi pemeriksaan akhir TypeScript, lint, pohon dependensi, kompatibilitas Expo, Expo Doctor (20/20) dan tes Node (29/29). Semua lulus.
+- [x] Jalankan `npm.cmd audit --json` dan `npm.cmd audit --omit=dev --json`. Keduanya menghasilkan exit 1 dengan tujuh paket yang sama, lima sedang dan dua tinggi. [Risiko dan mitigasi](#risiko-tersisa)
+- [x] Catat persetujuan pengguna untuk menyelesaikan Phase 5.2, commit `Implement database access and profile persistence` dan push ke `origin/main`.
+
+### Uji profil tersimpan di Android
+
+Pemilik proyek mengonfirmasi **12/12 pengujian lulus** melalui Expo Go pada Redmi Note 11.
+
+| No. | Pengujian | Hasil |
+|---|---|---|
+| 1 | Validasi nama | Lulus |
+| 2 | Unicode dan pemangkasan spasi tepi | Lulus |
+| 3 | Onboarding | Lulus |
+| 4 | Ketukan ganda (Double Tap) | Lulus |
+| 5 | Tombol Kembali Android | Lulus |
+| 6 | Persistensi profil setelah Reload | Lulus |
+| 7 | Edit profil | Lulus |
+| 8 | Pembaruan sapaan Today | Lulus |
+| 9 | Penyimpanan offline | Lulus |
+| 10 | Persistensi profil setelah restart | Lulus |
+| 11 | Regresi UI | Lulus |
+| 12 | Aksesibilitas | Lulus |
+
+#### Panduan uji ulang profil tersimpan
+
+Gunakan data fiktif dan Expo Go SDK 58 di perangkat yang sama. Jalankan `npm.cmd start -- --clear` dari root proyek dan pindai QR. Pertahankan data aplikasi. Bila profil sudah tersedia, mulai dari pemeriksaan sapaan. Gunakan lingkungan uji lain yang masih kosong jika perlu mengulang onboarding.
+
+- [ ] Saat profil kosong, periksa onboarding. Uji spasi saja, 41 karakter dan nama 40 karakter. Pastikan kesalahan validasi muncul sesuai bahasa.
+- [ ] Simpan nama fiktif `  Orbit 7 🌙  ` melalui **Mulai**. Coba tekan cepat dua kali. Periksa sapaan yang sudah dipangkas di Hari ini dan uji Back.
+- [ ] Reload penuh. Periksa aplikasi langsung masuk ke tab dengan nama yang sama tanpa kilasan onboarding.
+- [ ] Buka Pengaturan → Profil Lokal. Coba nama kosong lalu periksa sapaan lama. Ubah ke `X-42 星` dan periksa konfirmasi, sapaan serta kolom nama.
+- [ ] Setelah bundle termuat, putuskan jaringan. Simpan nama fiktif lain dan periksa sapaan. Hubungkan kembali ke Metro sebelum Reload.
+- [ ] Coba lima tab, bahasa Indonesia dan English, ketiga pilihan tema, rotasi, keyboard, ukuran teks dan TalkBack. Periksa label data contoh dan kontrol fitur yang belum tersedia.
+- [ ] Lakukan Reload penuh lalu tutup Expo Go dari daftar aplikasi terkini. Buka kembali proyek yang sama. Periksa nama terakhir pada sapaan dan Pengaturan. Bahasa dan tema kembali mengikuti perangkat sesuai aturan sesi.
+- [ ] Catat hasil aktual. Jika muncul kesalahan penyimpanan, periksa draf, tekan **Coba lagi** dan laporkan pesan tanpa data pribadi. Hindari mengubah atau menghapus database untuk memicu kegagalan.
+
 ### Phase 5 berikutnya (belum dimulai)
 
-- [ ] Simpan profil lokal, bahasa (`id` atau `en`) dan tema (`light`, `dark` atau `system`) secara permanen melalui SQLite. Uji pemulihan ketiganya setelah restart.
+- [ ] Simpan bahasa (`id` atau `en`) dan tema (`light`, `dark` atau `system`) melalui SQLite. Uji pemulihan preferensi bersama profil setelah restart.
 
 ## Phase 6–8
 - [ ] CRUD template, recurring hari tertentu/harian, archive dengan history.

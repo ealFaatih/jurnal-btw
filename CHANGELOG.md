@@ -1,5 +1,17 @@
 # Changelog — Jurnal Btw
 
+## Unreleased — Phase 5.2 local profile persistence (complete)
+
+- Added a typed database access interface and a local profile repository using parameterized queries against the existing v1 schema. Onboarding creates one profile. Settings edits the same row.
+- Startup waits for the profile read before routing. A failed read offers retry. A failed write keeps the draft and the last saved greeting. Language and theme remain session preferences.
+- Verified baseline `1a7f587`. Type checking, lint, npm tree and Expo compatibility checks passed. Expo Doctor passed 20/20 checks. All 29 Node tests passed, including five new profile repository tests with SQLite.
+- Simulated startup, save, retry, double submission and greeting changes with mocked hooks and native controls across both languages and themes. Metro served the Expo Go manifest and Android bundle with HTTP 200.
+- Final checks passed for TypeScript, lint, the npm tree, Expo compatibility, Expo Doctor (20/20) and Node tests (29/29). Both npm audits reported the same five moderate and two high findings tracked in the dependency review.
+
+### Phase 5.2 Android device tests
+
+The owner confirmed all 12 tests passed in Expo Go on a Redmi Note 11 and approved closing Phase 5.2. Coverage included name validation, Unicode and trimming, onboarding, double tap, Android Back, profile persistence after Reload, profile editing, Today greeting updates, offline saving, profile persistence after restart, UI regression and accessibility. [Individual results](docs/TASKS.md#uji-profil-tersimpan-di-android)
+
 ## Unreleased — Security audit and dependency remediation (complete)
 
 - Verified the owner's manual `npm audit fix` against `3870921`. The lockfile updates node-forge 1.4.5 to 1.7.0, the TypeScript ESLint copy of minimatch 11.0.22 to 11.0.33 and @isaacs/nonrecursive-glob-match 1.1.10 to 1.1.15. Expo SDK 58 and all direct dependency versions match the baseline.

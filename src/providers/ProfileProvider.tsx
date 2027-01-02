@@ -1,27 +1,44 @@
-import { createContext, useContext, useState, type PropsWithChildren } from 'react';
+import { createContext, useContext, useRef, useState, type PropsWithChildren } from 'react';
 
-import { validateName } from '@/profile/name';
+import type { LocalProfile, ProfileRepository } from '@/database/profileRepository';
+import type { NameResult } from '@/profile/name';
 
-// Phase 5 can restore and persist the profile behind this session interface.
 export interface ProfileStore {
-  readonly profile: { readonly name: string } | null;
-  saveName(input: string): ReturnType<typeof validateName>;
+  readonly profile: LocalProfile | null;
+  readonly saving: boolean;
+  saveName(input: string): Promise<NameResult | { error: 'saveFailed' } | undefined>;
 }
 
 const ProfileContext = createContext<ProfileStore | null>(null);
 
-export function ProfileProvider({ children }: PropsWithChildren) {
-  const [profile, setProfile] = useState<ProfileStore['profile']>(null);
+type Props = PropsWithChildren<{
+  repository: ProfileRepository;
+  initialProfile: LocalProfile | null;
+}>;
 
-  function saveName(input: string) {
-    const result = validateName(input);
-    if (result.name !== undefined) {
-      setProfile({ name: result.name });
+export function ProfileProvider({ children, repository, initialProfile }: Props) {
+  const [profile, setProfile] = useState(initialProfile);
+  const [saving, setSaving] = useState(false);
+  const writing = useRef(false);
+
+  const saveName: ProfileStore['saveName'] = async input => {
+    // Keyboard submit and a tap can arrive before the disabled button renders.
+    if (writing.current) return;
+    writing.current = true;
+    setSaving(true);
+    try {
+      const result = await (profile ? repository.rename(input) : repository.create(input));
+      if (!result.error) setProfile({ name: result.name });
+      return result;
+    } catch {
+      return { error: 'saveFailed' };
+    } finally {
+      writing.current = false;
+      setSaving(false);
     }
-    return result;
-  }
+  };
 
-  return <ProfileContext.Provider value={{ profile, saveName }}>{children}</ProfileContext.Provider>;
+  return <ProfileContext.Provider value={{ profile, saving, saveName }}>{children}</ProfileContext.Provider>;
 }
 
 export function useProfile() {

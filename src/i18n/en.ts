@@ -3,13 +3,13 @@ import type { ThemePreference } from '@/preferences/theme';
 export const en = {
   database: {
     loading: 'Opening local storage…',
-    failed: 'Could not open local storage. Try again without clearing app data.',
+    failed: 'Could not open local storage or load your profile. Try again without clearing app data.',
     unsupported: 'This database requires a compatible version of Jurnal Btw. Keep your app data and check for updates.',
     retry: 'Try again',
   },
   profile: {
     welcome: 'Welcome',
-    session: 'Your profile stays on this device for this session only. Reloading starts a new session.',
+    session: 'Choose a display name for your greeting. Your name is saved on this device.',
     title: 'Local Profile',
     label: 'Display name',
     placeholder: 'Enter a display name',
@@ -18,7 +18,10 @@ export const en = {
     tooLong: 'Shorten your name to {{max}} characters or fewer.',
     start: 'Get Started',
     save: 'Save name',
-    saved: 'Name updated for this session.',
+    invalid: 'Remove invalid characters from your name.',
+    saving: 'Saving…',
+    saved: 'Name saved on this device.',
+    saveFailed: 'Could not save your name. Try again.',
     greeting: 'Hello, {{name}}!',
   },
   preview: 'Fictional sample',
@@ -113,7 +116,7 @@ export const en = {
     restore: 'Restore backup',
     about: 'About the app',
     version: 'Version {{version}}',
-    session: 'Your profile and preferences last until the session ends.',
+    session: 'Your name is saved on this device. Language and appearance choices apply to this session.',
   },
   tabs: {
     today: {

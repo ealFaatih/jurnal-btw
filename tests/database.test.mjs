@@ -6,6 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 
 import { initializeDatabase, UnsupportedDatabaseVersion } from '../src/database/migrations.ts';
+import { createProfileRepository } from '../src/database/profileRepository.ts';
 
 // Only the async Expo API is adapted. SQLite itself executes all SQL and transactions.
 function connect(t, file = ':memory:') {
@@ -15,6 +16,7 @@ function connect(t, file = ':memory:') {
   });
   const connection = {
     execAsync: async sql => db.exec(sql),
+    runAsync: async (sql, params) => db.prepare(sql).run(...params),
     getFirstAsync: async (sql, params = []) => db.prepare(sql).get(...params) ?? null,
     getAllAsync: async (sql, params = []) => db.prepare(sql).all(...params),
   };
@@ -105,6 +107,102 @@ async function checkReopen(t, file) {
   assert.equal(second.scalar('SELECT count(*) FROM journal_entries'), 1);
   assert.equal(second.scalar('PRAGMA integrity_check'), 'ok');
 }
+
+test('profile stays local across repository reload and reopening the SQLite file', async t => {
+  const dir = mkdtempDisposableSync(join(tmpdir(), 'jurnal-btw-profile-'));
+  const file = join(dir.path, 'fixture.db');
+  try {
+    const first = connect(t, file);
+    await initializeDatabase(first.connection);
+    const profiles = createProfileRepository(first.connection);
+    assert.equal(await profiles.read(), null);
+    const name = "Orbit '7'; SELECT ? 🌙";
+    assert.deepEqual(await profiles.create('  ' + name + '  '), { name });
+    const reloaded = createProfileRepository(first.connection);
+    assert.deepEqual(await reloaded.read(), { name });
+    first.db.close();
+
+    const second = connect(t, file);
+    await initializeDatabase(second.connection);
+    const reopened = createProfileRepository(second.connection);
+    assert.deepEqual(await reopened.read(), { name });
+    const updated = '星'.repeat(39) + '🌙';
+    assert.deepEqual(await reopened.rename('  ' + updated), { name: updated });
+    second.db.close();
+
+    const third = connect(t, file);
+    await initializeDatabase(third.connection);
+    assert.deepEqual(await createProfileRepository(third.connection).read(), { name: updated });
+    assert.equal(third.scalar('SELECT count(*) FROM profile'), 1);
+    assert.equal(third.scalar('SELECT count(*) FROM settings'), 0);
+    assert.equal(third.scalar('PRAGMA integrity_check'), 'ok');
+  } finally {
+    t.after(() => dir.remove());
+  }
+});
+
+test('invalid names leave the empty or previously saved profile intact', async t => {
+  const { connection } = await initialized(t);
+  const profiles = createProfileRepository(connection);
+  const cases = [
+    ['', 'required'], [' \t\u200b', 'required'], ['🌙'.repeat(41), 'tooLong'],
+    ['a\0b', 'invalid'], ['\ud800', 'invalid'],
+  ];
+  for (const [value, error] of cases) {
+    assert.deepEqual(await profiles.create(value), { error });
+  }
+  assert.equal(await profiles.read(), null);
+  await profiles.create('Orbit');
+  for (const [value, error] of cases) {
+    assert.deepEqual(await profiles.rename(value), { error });
+  }
+  assert.deepEqual(await profiles.read(), { name: 'Orbit' });
+});
+
+test('concurrent creation cannot overwrite the winner and edits require an existing profile', async t => {
+  const { connection, scalar } = await initialized(t);
+  const profiles = createProfileRepository(connection);
+  await assert.rejects(profiles.rename('Missing'), /write failed/);
+  const attempts = await Promise.allSettled([profiles.create('Orbit'), profiles.create('Comet')]);
+  assert.equal(attempts.filter(result => result.status === 'rejected').length, 1);
+  assert.deepEqual(await profiles.read(), attempts.find(result => result.status === 'fulfilled').value);
+  assert.equal(scalar('SELECT count(*) FROM profile'), 1);
+});
+
+test('failed profile writes can be retried and preserve the last committed name', async t => {
+  const { connection, db } = await initialized(t);
+  const profiles = createProfileRepository(connection);
+  db.exec('PRAGMA query_only = ON');
+  await assert.rejects(profiles.create('Orbit'), /readonly/);
+  assert.equal(await profiles.read(), null);
+  db.exec('PRAGMA query_only = OFF');
+  await profiles.create('Orbit');
+  db.exec('PRAGMA query_only = ON');
+  await assert.rejects(profiles.rename('Comet'), /readonly/);
+  assert.deepEqual(await profiles.read(), { name: 'Orbit' });
+  db.exec('PRAGMA query_only = OFF');
+  await profiles.rename('Comet');
+  assert.deepEqual(await profiles.read(), { name: 'Comet' });
+});
+
+test('a failed read or invalid stored name must not signal an empty profile', async t => {
+  const { connection, db } = await initialized(t);
+  const profiles = createProfileRepository(connection);
+  await profiles.create('Orbit');
+  let failing = true;
+  const retry = createProfileRepository({
+    ...connection,
+    async getFirstAsync(...args) {
+      if (failing) throw new Error('Read failed');
+      return connection.getFirstAsync(...args);
+    },
+  });
+  await assert.rejects(retry.read(), /Read failed/);
+  failing = false;
+  assert.deepEqual(await retry.read(), { name: 'Orbit' });
+  db.exec("PRAGMA ignore_check_constraints = ON; UPDATE profile SET name = ''; PRAGMA ignore_check_constraints = OFF");
+  await assert.rejects(profiles.read(), /Invalid stored profile/);
+});
 
 test('refuse to migrate if FK enforcement cannot be enabled', async t => {
   const { connection, scalar } = connect(t);

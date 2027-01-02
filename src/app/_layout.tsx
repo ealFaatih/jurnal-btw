@@ -30,9 +30,11 @@ export default function RootLayout() {
     <I18nextProvider i18n={i18n}>
       <AppThemeProvider>
         <DatabaseGate>
-          <ProfileProvider>
-            <AppTabs />
-          </ProfileProvider>
+          {({ repository, initialProfile }) => (
+            <ProfileProvider repository={repository} initialProfile={initialProfile}>
+              <AppTabs />
+            </ProfileProvider>
+          )}
         </DatabaseGate>
       </AppThemeProvider>
     </I18nextProvider>

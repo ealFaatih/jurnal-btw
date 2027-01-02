@@ -8,19 +8,28 @@ import { useProfile } from '@/providers/ProfileProvider';
 import { brand, radius, spacing, typography } from '@/theme';
 
 export function ProfileForm({ children }: PropsWithChildren) {
-  const { profile, saveName } = useProfile();
+  const { profile, saving, saveName } = useProfile();
   const { palette } = useAppTheme();
   const { t } = useTranslation();
   const input = useRef<ComponentRef<typeof TextInput>>(null);
   const [draft, setDraft] = useState(profile?.name ?? '');
   const [error, setError] = useState<NameError>();
-  const [saved, setSaved] = useState(false);
+  const [feedback, setFeedback] = useState<'saved' | 'saveFailed'>();
   const [focused, setFocused] = useState(false);
   const hint = t('profile.hint', { max: maxNameLength });
   const message = error ? t(`profile.${error}`, { max: maxNameLength }) : hint;
 
-  function submit() {
-    const result = saveName(draft);
+  const action = profile ? 'profile.save' : 'profile.start';
+  const label = feedback === 'saveFailed' ? 'database.retry' : action;
+
+  async function submit() {
+    setFeedback(undefined);
+    const result = await saveName(draft);
+    if (!result) return;
+    if (result.error === 'saveFailed') {
+      setFeedback('saveFailed');
+      return;
+    }
     if (result.error) {
       setError(result.error);
       input.current?.focus();
@@ -28,7 +37,7 @@ export function ProfileForm({ children }: PropsWithChildren) {
     }
     Keyboard.dismiss();
     setDraft(result.name);
-    setSaved(true);
+    setFeedback('saved');
   }
 
   return (
@@ -45,10 +54,11 @@ export function ProfileForm({ children }: PropsWithChildren) {
           accessibilityLabel={t('profile.label')}
           accessibilityHint={message}
           value={draft}
+          editable={!saving}
           onChangeText={(value) => {
             setDraft(value);
             setError(undefined);
-            setSaved(false);
+            setFeedback(undefined);
           }}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
@@ -77,16 +87,20 @@ export function ProfileForm({ children }: PropsWithChildren) {
       {children}
       <Pressable
         accessibilityRole="button"
+        accessibilityState={{ busy: saving, disabled: saving }}
+        disabled={saving}
         onPress={submit}
         style={({ pressed }) => [
           styles.button,
           { backgroundColor: brand.primary, opacity: pressed ? 0.85 : 1 },
         ]}>
-        <Text style={styles.buttonLabel}>{t(profile ? 'profile.save' : 'profile.start')}</Text>
+        <Text style={styles.buttonLabel}>{t(saving ? 'profile.saving' : label)}</Text>
       </Pressable>
-      {saved && profile && (
-        <Text accessibilityLiveRegion="polite" style={[typography.caption, { color: palette.active }]}>
-          {t('profile.saved')}
+      {feedback && (
+        <Text
+          accessibilityLiveRegion="polite"
+          style={[typography.caption, { color: feedback === 'saved' ? palette.active : palette.text }]}>
+          {t(`profile.${feedback}`)}
         </Text>
       )}
     </View>

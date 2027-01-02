@@ -5,7 +5,7 @@ Phase 5.1 selesai. Skema SQLite v1 lulus pengujian lokal. Pemilik proyek mengonf
 Gunakan Expo SQLite; foreign keys aktif, parameterized queries, transaksi, migrations berversi. Pisahkan UI, business logic dan data access. Tanggal kalender lokal disimpan sebagai TEXT ISO YYYY-MM-DD; timestamp sebagai UTC ISO 8601. Jangan membentuk tanggal lokal dengan memotong timestamp UTC. Seluruh data disimpan di perangkat pengguna.
 
 ## Skema v1
-PK = primary key, FK = foreign key. Delapan tabel `STRICT` dibuat kosong oleh [migrasi](../src/database/migrations.ts). Profil dan preferensi masih berada di memori sesi. Aplikasi belum menulis data fitur atau contoh ke database.
+PK = primary key, FK = foreign key. Delapan tabel `STRICT` dibuat kosong oleh [migrasi](../src/database/migrations.ts). Phase 5.2 memakai tabel profile yang sudah tersedia. Bahasa dan tema berada di memori sesi. Contoh tampilan tetap terisolasi dari database.
 
 | Table | Fields (conceptual) | Constraint / fungsi |
 |---|---|---|
@@ -27,6 +27,15 @@ Lima index eksplisit mencakup daily_tasks(local_date), routine_versions(routine_
 3. Ambil kunci tulis dengan `BEGIN IMMEDIATE`, lalu baca `PRAGMA user_version`. Versi 0 harus kosong. Versi 1 harus cocok dengan definisi objek di `sqlite_schema`. Tolak versi lain, skema asing dan skema parsial. Jangan menghapus file atau menurunkan versi.
 4. Jalankan langkah yang belum diterapkan. Periksa definisi hasil dan tulis versi di transaksi yang sama. Periksa `PRAGMA foreign_key_check` sebelum commit. Jika terjadi kegagalan, batalkan transaksi, tutup koneksi yang gagal dan tampilkan pesan lokal tanpa rincian SQL atau data.
 5. Pertahankan SQL migrasi yang telah dirilis, termasuk formatnya karena validasi membandingkan teks definisi. Perubahan skema perlu langkah baru beserta definisi hasil dan uji upgrade dari file versi sebelumnya. Gunakan binding untuk nilai runtime. Hanya SQL internal dan nomor langkah migrasi yang membentuk perintah DDL dan PRAGMA.
+
+## Akses profil lokal pada Phase 5.2
+
+[Service](../src/database/service.ts) menyediakan `DatabaseAccess` dengan operasi baca satu baris dan eksekusi berparameter pada koneksi yang telah diinisialisasi. [ProfileRepository](../src/database/profileRepository.ts) mengelola satu baris `id = 1`. Skema tetap v1.
+
+- `read()` membaca nama dan memvalidasinya. Hasil kosong membuka onboarding. Kegagalan baca atau nama tersimpan yang rusak menghentikan pemuatan agar data tetap terlindungi.
+- `create()` memakai INSERT. Primary key dan CHECK id mencegah profil kedua serta melindungi nama yang sudah tersimpan. `rename()` memakai UPDATE untuk id yang sama. Setiap penulisan merupakan satu statement atomik dan harus memengaruhi satu baris.
+- Nilai nama dan id diikat dengan parameter. Validator memangkas spasi tepi, menerima 1–40 code point Unicode dan menolak nama kosong, NUL serta surrogate yang tidak berpasangan.
+- `ProfileProvider` mencegah pengiriman bersamaan dan memperbarui profil di memori sesudah operasi berhasil. Saat terjadi kesalahan, formulir mempertahankan draf. Pesan kepada pengguna memakai kamus id/en.
 
 ## Risiko dan keputusan teknis Phase 5.1
 

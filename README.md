@@ -20,13 +20,21 @@ Jurnal Btw adalah aplikasi manajemen kehidupan pribadi Android yang menggabungka
 - Financial Tracker: khusus pengeluaran, dengan kategori yang dapat dikelola, grafik distribusi kategori, serta rekap harian, pekanan (Senin–Minggu), bulanan, dan tahunan. Nominal tersimpan sebagai bilangan bulat rupiah positif.
 - Profil lokal, pengingat lokal, pengaturan bahasa/tema, ekspor/impor backup lokal.
 
+### Phase 5.2 — Profil lokal tersimpan (selesai)
+
+Pemilik proyek mengonfirmasi **12/12 pengujian lulus** melalui Expo Go pada Redmi Note 11, termasuk penyimpanan offline serta pemulihan profil setelah Reload dan restart. [Hasil pengujian Android](docs/TASKS.md#uji-profil-tersimpan-di-android)
+
+Aplikasi membaca nama dari SQLite sebelum membuka navigasi. Jika profil kosong, gunakan nama fiktif seperti `Orbit 7` untuk menguji onboarding. Setelah disimpan, nama muncul di Hari ini dan bertahan setelah Reload atau aplikasi dibuka ulang pada instalasi yang sama. Jika profil sudah ada, langsung periksa sapaan dan gunakan **Pengaturan → Profil Lokal → Simpan nama** untuk mengubahnya.
+
+Jika penyimpanan gagal, periksa nama yang masih ada di formulir lalu tekan **Coba lagi**. Jika pemuatan gagal, coba lagi tanpa menghapus data aplikasi. Bahasa dan tema mengikuti perangkat saat sesi baru dimulai. [Checklist Expo Go Android](docs/TASKS.md#uji-profil-tersimpan-di-android)
+
 ### Audit dependensi setelah Phase 5.1
 
 Tiga dependensi transitif diperbarui pada lockfile. Audit penuh turun dari sembilan menjadi tujuh paket terdampak, dengan lima sedang dan dua tinggi. Expo SDK 58 tetap digunakan. Pemilik proyek mengonfirmasi regresi Expo Go di Redmi Note 11 berjalan lancar setelah `npm.cmd start -- --clear`. Evaluasi ulang dijadwalkan pada Phase 11 dan sebelum build APK. [Tinjauan risiko dan mitigasi](docs/TASKS.md#verifikasi-keamanan-setelah-phase-51)
 
 ### Phase 5.1 — Fondasi SQLite (selesai)
 
-Saat aplikasi dibuka, Expo SQLite menyiapkan [delapan tabel lokal](docs/DATABASE.md#skema-v1) di `jurnal-btw.db` sebelum onboarding. Inisialisasi tidak mengisi data contoh. Profil, bahasa dan tema masih berlaku selama sesi. Reload penuh tetap memulai onboarding baru.
+Expo SQLite menyiapkan [delapan tabel lokal](docs/DATABASE.md#skema-v1) di `jurnal-btw.db`. Tabel baru dimulai kosong. Phase 5.2 memakai tabel `profile` untuk nama panggilan.
 
 Pemilik proyek mengonfirmasi pengujian Phase 5.1 melalui Expo Go pada Redmi Note 11 berjalan lancar secara keseluruhan. Pengguna melaporkan hasil secara umum tanpa rincian per langkah.
 
@@ -36,21 +44,21 @@ Untuk menguji ulang, jalankan `npm.cmd start` lalu pindai QR dengan Expo Go untu
 
 **Phase 4 — UI/UX Development selesai.** Pemilik proyek mengonfirmasi bahwa pengujian Phase 4.5 secara keseluruhan berjalan lancar melalui Expo Go pada Redmi Note 11. Tombol tambah dan penyimpanan data fitur masih dinonaktifkan sesuai lingkup fase ini. [Catatan pengujian perangkat](docs/TASKS.md#uji-layar-utama-android)
 
-Setelah onboarding, Hari ini menampilkan sapaan dan tanggal lokal. Jurnal, Keuangan, dan Statistik dimulai dengan tampilan kosong. Pengaturan tetap mengelola profil, bahasa, dan tampilan selama sesi. Bagian Tentang aplikasi membaca nama dan versi dari `app.json`.
+Setelah onboarding, Hari ini menampilkan sapaan dan tanggal lokal. Jurnal, Keuangan, dan Statistik dimulai dengan tampilan kosong. Pengaturan tetap mengelola profil lokal, bahasa, dan tampilan. Bagian Tentang aplikasi membaca nama dan versi dari `app.json`.
 
 Di Expo Go dalam mode pengembangan, tekan **Lihat contoh** pada salah satu dari empat tab data. Label **Contoh fiktif** menandai data rekaan pada tab tersebut. Tanggal acuan contoh adalah `2026-02-22`. Tanggal di bawah sapaan tetap mengikuti HP. Tekan **Tutup contoh** untuk kembali ke tampilan kosong. Setiap tab memiliki pilihan sendiri.
 
 Gunakan **Kelola rutinitas** untuk melihat rancangan jadwal dan buka detail catatan contoh di Jurnal. Empat filter Keuangan mengubah rentang, total IDR, grafik kategori, dan daftar pengeluaran secara bersamaan. Kalender Statistik memakai daftar tanggal jika ruang sempit atau teks besar.
 
-Checklist contoh hanya bisa dibaca. Kontrol berlabel **Belum tersedia** dinonaktifkan. Penyimpanan permanen profil, bahasa, dan tema melalui SQLite dijadwalkan pada Phase 5. [Checklist pengujian Android](docs/TASKS.md#uji-layar-utama-android)
+Checklist contoh hanya bisa dibaca. Kontrol berlabel **Belum tersedia** dinonaktifkan. Penyimpanan permanen bahasa dan tema melalui SQLite dijadwalkan pada Phase 5. [Checklist pengujian Android](docs/TASKS.md#uji-layar-utama-android)
 
 ### Phase 4.4 — Onboarding dan Profil Lokal (selesai)
 
 Pemilik proyek mengonfirmasi seluruh pengujian melalui Expo Go pada Redmi Note 11 lulus tanpa kendala. Pengujian mencakup validasi nama, onboarding, bahasa dan tema, sapaan, edit profil, Back, keyboard, scroll, rotasi, safe area, ukuran teks, TalkBack dan Reload. [Hasil uji Android](docs/TASKS.md#uji-profil-android)
 
-Sesi baru dimulai dengan layar selamat datang. Pilih bahasa dan tampilan, isi nama panggilan, lalu tekan **Mulai** untuk membuka **Hari ini**. Aplikasi memangkas spasi di kedua ujung nama dan menerima 1–40 karakter Unicode. Ubah sapaan melalui **Pengaturan → Profil Lokal → Simpan nama**.
+Pengguna baru memulai onboarding dengan layar selamat datang. Pilih bahasa dan tampilan, isi nama panggilan, lalu tekan **Mulai** untuk membuka **Hari ini**. Aplikasi memangkas spasi di kedua ujung nama dan menerima 1–40 karakter Unicode. Ubah sapaan melalui **Pengaturan → Profil Lokal → Simpan nama**.
 
-Profil hanya ada di memori perangkat selama sesi berjalan. Reload penuh menghapus nama, membaca ulang bahasa HP dan mengembalikan tema ke **Ikuti Sistem**. Phase 5 akan menyimpan profil, bahasa dan tema melalui SQLite. Gunakan data fiktif untuk uji perangkat.
+Reload penuh memulihkan nama dari SQLite, membaca ulang bahasa HP dan mengembalikan tema ke **Ikuti Sistem**. Gunakan data fiktif untuk uji perangkat.
 
 ### Phase 4.3 — Bahasa aplikasi (selesai)
 
@@ -124,12 +132,12 @@ Gunakan Node.js 24 LTS dan npm 11. Pastikan Expo Go di HP mendukung SDK 58. Pili
 2. Hubungkan komputer dan HP ke jaringan Wi-Fi yang sama.
 3. Jalankan `npm.cmd start` dan biarkan terminal terbuka.
 4. Buka Expo Go di Android, pilih **Scan QR code**, lalu pindai kode QR di terminal.
-5. Pastikan onboarding mengikuti bahasa dan tema HP. Coba nama kosong, spasi saja dan 41 huruf. Pastikan validasi tampil. Ketik nama fiktif `  Orbit 7  `. Ganti bahasa dan tampilan sebelum menekan **Mulai / Get Started**. Periksa sapaan **Orbit 7** di Hari ini dan pastikan Back tidak membuka onboarding.
+5. Jika sudah memiliki profil, lanjut ke langkah 6. Untuk profil baru, pastikan onboarding mengikuti bahasa dan tema HP. Coba nama kosong, spasi saja dan 41 huruf. Pastikan validasi tampil. Ketik nama fiktif `  Orbit 7  `. Ganti bahasa dan tampilan sebelum menekan **Mulai / Get Started**. Periksa sapaan **Orbit 7** di Hari ini dan pastikan Back tidak membuka onboarding.
 6. Buka Pengaturan → Profil Lokal. Coba simpan spasi saja dan periksa bahwa nama di Hari ini masih sama. Simpan `X-42`, lalu periksa perubahan sapaan. Uji juga tombol selesai di keyboard. [Checklist Android](docs/TASKS.md#uji-profil-android)
 7. Kunjungi kelima tab dalam kedua bahasa. Cocokkan judul dengan tabel rute di atas. Periksa deskripsi, indikator aktif dan nama **Jurnal Btw**. Tekan Back Android dari tab lain untuk kembali ke Hari ini / Today.
 8. Pilih Mode Gelap lalu ganti bahasa. Cek indikator tema, ikon, ilustrasi dan label pilihan. Ulangi dengan Mode Terang dan Ikuti Sistem. Ubah tema HP untuk memeriksa respons Ikuti Sistem.
 9. Perbesar ukuran teks dan putar HP ke posisi mendatar lalu tegak. Periksa label panjang, safe area dan scroll sampai pilihan terakhir. Dengan TalkBack, periksa nama tab, judul grup dan status radio yang dipilih dalam kedua bahasa.
-10. Setelah aplikasi terbuka, putuskan jaringan sebentar lalu ganti bahasa. Sambungkan kembali sebelum Reload penuh di Expo Go. Onboarding harus muncul lagi dengan kolom nama kosong. Bahasa awal harus kembali mengikuti perangkat dan tema kembali ke Ikuti Sistem. Jika memungkinkan, pilih bahasa HP selain Indonesia atau Inggris dan lakukan Reload untuk menguji fallback English.
+10. Setelah aplikasi terbuka, putuskan jaringan sebentar lalu ganti bahasa. Sambungkan kembali sebelum Reload penuh di Expo Go. Periksa sapaan dengan nama terakhir yang berhasil disimpan. Bahasa awal harus kembali mengikuti perangkat dan tema kembali ke Ikuti Sistem. Jika memungkinkan, pilih bahasa HP selain Indonesia atau Inggris dan lakukan Reload untuk menguji fallback English.
 11. Catat model HP, versi Android dan Expo Go jika tersedia, serta hasil setiap langkah. Kembalikan pengaturan HP yang diubah untuk pengujian. Tekan `Ctrl+C` di terminal untuk menghentikan Metro.
 
 Jika QR terbaca tetapi aplikasi gagal terhubung, periksa apakah Wi-Fi mengizinkan komunikasi antarperangkat dan akses Node.js di firewall jaringan privat. Untuk memulai ulang dengan cache Metro baru, jalankan `npm.cmd start -- --clear`.
@@ -149,13 +157,19 @@ npx.cmd --yes expo-doctor@1.21.9
 
 Jurnal Btw is an offline-first Android personal life management app combining recurring routine checklists, dated journal entries and an expense-only Financial Tracker with day, week, month and year summaries. It uses an on-device database, local profile, local reminders, Indonesian/English UI, light/dark themes and local backup/restore. The project owner will create the logo in Figma. The GitHub repository is public. Keep private device data out of Git. APK distribution is intended without requiring Play Store publication, with a zero additional cost target.
 
+### Phase 5.2 — Local profile persistence (complete)
+
+The owner confirmed **12/12 tests passed** in Expo Go on a Redmi Note 11, including offline saving and profile recovery after reload and restart. [Android results](CHANGELOG.md#phase-52-android-device-tests)
+
+Startup reads the local profile before showing the tabs. First-time users choose a name during onboarding. Returning users see their saved greeting and can edit the name in **Settings → Local Profile**. SQLite keeps the latest successful save across reloads and restarts on the same installation. A failed save keeps the draft available for **Try again**. Language and theme choices apply to the current session.
+
 ### Dependency review after Phase 5.1
 
 Three transitive lockfile updates reduced the full audit count from nine to seven affected packages. Both audits report five moderate and two high findings. The project uses Expo SDK 58. The owner confirmed that Expo Go regression testing on a Redmi Note 11 went smoothly after `npm.cmd start -- --clear`. Security reviews are scheduled for Phase 11 and again before the APK build. [Risk assessment and mitigations in Indonesian](docs/TASKS.md#verifikasi-keamanan-setelah-phase-51)
 
 ### Phase 5.1 — SQLite Database Foundation (complete)
 
-Expo SQLite opens `jurnal-btw.db` and validates the eight-table schema before onboarding. New databases start empty. Profile, language and theme remain in memory for the session. Run `npm start`, scan the QR code in Expo Go, use a fictional name, check the tabs, reload and reopen the project. Keep app data intact if startup fails.
+Expo SQLite opens `jurnal-btw.db` and validates the eight-table schema before onboarding. New databases start empty. Phase 5.2 stores the display name in the profile table. Run `npm start`, scan the QR code in Expo Go, use a fictional name, check the tabs, reload and reopen the project. Keep app data intact if startup fails.
 
 Run `node --test --test-reporter=spec tests/*.test.mjs` on Node.js 24. The database tests run the migration against real SQLite through a Node adapter in memory and in a temporary file. The project owner reported that Phase 5.1 testing went smoothly overall in Expo Go on a Redmi Note 11. The report covers the test session as a whole.
 
@@ -163,17 +177,17 @@ Run `node --test --test-reporter=spec tests/*.test.mjs` on Node.js 24. The datab
 
 **Phase 4 — UI/UX Development is complete.** The project owner reported that Phase 4.5 testing went smoothly overall in Expo Go on a Redmi Note 11. Add controls and persistent record storage remain unavailable by design. [Android test summary](CHANGELOG.md#phase-45-android-device-tests)
 
-Today shows the session greeting and local date. All four data tabs start empty. In an Expo Go development session, tap **Show sample** on each tab to inspect labeled **Fictional sample** cards anchored to `2026-02-22`. Tap **Hide sample** to return to the empty view. The switch is local to each tab and hidden in production.
+Today shows the personal greeting and local date. All four data tabs start empty. In an Expo Go development session, tap **Show sample** on each tab to inspect labeled **Fictional sample** cards anchored to `2026-02-22`. Tap **Hide sample** to return to the empty view. The switch is local to each tab and hidden in production.
 
-Explore the read-only routine schedule, expand journal entries, change the four expense periods, and inspect the activity chart and calendar. Actions labeled **Unavailable** are disabled. Settings keeps profile, language and appearance controls active and shows the app version. SQLite persistence is scheduled for Phase 5. [Android checklist](docs/TASKS.md#uji-layar-utama-android)
+Explore the read-only routine schedule, expand journal entries, change the four expense periods, and inspect the activity chart and calendar. Actions labeled **Unavailable** are disabled. Settings keeps profile, language and appearance controls active and shows the app version. Language and theme persistence is scheduled for a later step in Phase 5. [Android checklist](docs/TASKS.md#uji-layar-utama-android)
 
 ### Phase 4.4 — Onboarding and Local Profile (complete)
 
 The project owner confirmed that all checks passed in Expo Go on a Redmi Note 11 and reported no issues. Tests covered name validation, onboarding, language and theme selection, greetings, profile edits, Android Back, keyboard, scrolling, rotation, safe areas, text sizing, TalkBack and Reload. [Device test results](CHANGELOG.md#phase-44-android-device-tests)
 
-Start a session by choosing your language and appearance and entering a display name. **Get Started** opens Today with a personal greeting. Names accept 1–40 Unicode code points after trimming. Edit the name in **Settings → Local Profile → Save name**. Use fictional data for testing.
+Create a profile by choosing your language and appearance and entering a display name. **Get Started** opens Today with a personal greeting. Names accept 1–40 Unicode code points after trimming. Edit the name in **Settings → Local Profile → Save name**. Use fictional data for testing.
 
-A full reload clears the in-memory profile and restores the device language and system theme. Phase 5 will persist the profile and both preferences through SQLite.
+A full reload reads the saved name from SQLite and restores the device language and system theme.
 
 ### Phase 4.3 — Bilingual localization (complete)
 
@@ -199,7 +213,7 @@ The project owner confirmed that both the Android First Launch Test and the Relo
 
 ### Android quick start
 
-Use Node.js 24 LTS, npm 11 and Expo Go for SDK 58. From the project root, run `npm ci` after cloning, then `npm start`. Connect both devices to the same Wi-Fi network and scan the QR code in Expo Go. Complete onboarding with a fictional name, edit it in Settings, then check all five tabs in both languages, TalkBack labels, Android Back, large text, rotation and all three appearance modes. Change the language offline after launch, reconnect, then reload to check the session reset. The app icon is a temporary Expo asset.
+Use Node.js 24 LTS, npm 11 and Expo Go for SDK 58. From the project root, run `npm ci` after cloning, then `npm start`. Connect both devices to the same Wi-Fi network and scan the QR code in Expo Go. For a new profile, complete onboarding with a fictional name, edit it in Settings, then check all five tabs in both languages, TalkBack labels, Android Back, large text, rotation and all three appearance modes. Change the language offline after launch, reconnect, then reload to check the saved greeting and device defaults. The app icon is a temporary Expo asset.
 
 ## Technology stack
 

@@ -3,13 +3,13 @@ import type { en } from './en';
 export const id: typeof en = {
   database: {
     loading: 'Membuka penyimpanan lokal…',
-    failed: 'Penyimpanan lokal gagal dibuka. Coba lagi tanpa menghapus data aplikasi.',
+    failed: 'Penyimpanan lokal atau profil gagal dimuat. Coba lagi tanpa menghapus data aplikasi.',
     unsupported: 'Database ini membutuhkan versi Jurnal Btw yang sesuai. Jangan hapus data aplikasi. Periksa pembaruan aplikasi.',
     retry: 'Coba lagi',
   },
   profile: {
     welcome: 'Selamat datang',
-    session: 'Profil hanya ada di perangkat ini selama sesi berjalan. Muat ulang aplikasi untuk memulai kembali.',
+    session: 'Pilih nama panggilan untuk sapaanmu. Nama akan disimpan di perangkat ini.',
     title: 'Profil Lokal',
     label: 'Nama panggilan',
     placeholder: 'Masukkan nama panggilan',
@@ -18,7 +18,10 @@ export const id: typeof en = {
     tooLong: 'Persingkat nama hingga {{max}} karakter.',
     start: 'Mulai',
     save: 'Simpan nama',
-    saved: 'Nama diperbarui untuk sesi ini.',
+    invalid: 'Hapus karakter yang tidak valid dari nama.',
+    saving: 'Menyimpan…',
+    saved: 'Nama tersimpan di perangkat ini.',
+    saveFailed: 'Nama gagal disimpan. Coba lagi.',
     greeting: 'Halo, {{name}}!',
   },
   preview: 'Contoh fiktif',
@@ -113,7 +116,7 @@ export const id: typeof en = {
     restore: 'Pulihkan cadangan',
     about: 'Tentang aplikasi',
     version: 'Versi {{version}}',
-    session: 'Profil dan pengaturan berlaku hingga sesi berakhir.',
+    session: 'Nama tersimpan di perangkat ini. Pilihan bahasa dan tampilan berlaku selama sesi berjalan.',
   },
   tabs: {
     today: {

@@ -66,10 +66,10 @@ Buka Pengaturan → Bahasa Aplikasi (Settings → Application Language). Gunakan
 
 ### Phase 4.4 — Onboarding dan Profil Lokal
 
-- Saat profil kosong, tampilkan nama aplikasi, ilustrasi kalender, penjelasan sesi, kolom nama, pilihan bahasa dan tampilan, serta tombol **Mulai / Get Started**. Gunakan safe area di empat sisi dan scroll hingga tombol terakhir.
+- Saat profil kosong, tampilkan nama aplikasi, ilustrasi kalender, penjelasan penyimpanan nama di perangkat, kolom nama, pilihan bahasa dan tampilan, serta tombol **Mulai / Get Started**. Gunakan safe area di empat sisi dan scroll hingga tombol terakhir.
 - Gunakan `ProfileForm` untuk pembuatan dan penyuntingan. Pangkas spasi tepi, pertahankan spasi di tengah dan tolak nama kosong. Batas awal yang dipilih untuk uji adalah 40 code point Unicode. Tampilkan pesan validasi sesuai bahasa aktif dan arahkan fokus ke kolom nama jika input salah.
 - Setelah profil dibuat, tampilkan lima tab dengan Hari ini sebagai tujuan pertama. Pertahankan ejaan nama panggilan dalam sapaan. Tombol Back dari tab lain kembali ke Hari ini.
-- Pengaturan → Profil Lokal memakai tombol **Simpan nama / Save name**. Nama baru berlaku setelah validasi berhasil. Profil dan preferensi direset saat Reload penuh sampai integrasi SQLite pada Phase 5.
+- Pengaturan → Profil Lokal memakai tombol **Simpan nama / Save name**. Setelah penyimpanan berhasil, tampilkan konfirmasi dan perbarui sapaan Hari ini.
 
 ### Phase 4.5 — Lima layar utama
 
@@ -80,6 +80,12 @@ Buka Pengaturan → Bahasa Aplikasi (Settings → Application Language). Gunakan
 - Statistik menampilkan streak harian dan per kegiatan, nilai saat ini dan terpanjang, persentase tujuh hari, serta kalender mulai Senin. Simbol dan label mendampingi warna. Pada ruang sempit atau skala teks besar, tampilkan tanggal dan status sebagai daftar.
 - Pengaturan mempertahankan formulir profil serta pilihan bahasa dan tema. Tampilkan pengingat, pencadangan dan pemulihan dengan status **Belum tersedia**. Bagian informasi memakai identitas dari konfigurasi aplikasi.
 - `Panel`, `Row`, `Meter`, `Disclosure` dan `Planned` menyatukan tampilan dan status aksesibilitas. Semua aksi yang memerlukan data permanen berstatus nonaktif. Diagram dilengkapi nilai teks.
+
+### Phase 5.2 — Pemulihan profil
+
+- Tunggu hasil pembacaan SQLite sebelum menampilkan onboarding atau tab. Jika gagal, tampilkan pesan pemuatan profil dan tombol **Coba lagi** untuk gangguan sementara.
+- Saat menyimpan, tampilkan **Menyimpan… / Saving…** dan nonaktifkan kolom nama serta tombol kirim. Jika gagal, pertahankan isian dan sapaan terakhir, lalu tawarkan **Coba lagi / Try again**.
+- Aplikasi memulihkan nama saat dibuka ulang. Pilihan bahasa dan tampilan berlaku selama sesi.
 
 ## Flow utama
 - Onboarding: nama lokal, pilihan bahasa/tema → Today. Jelaskan bahwa data berada di perangkat.

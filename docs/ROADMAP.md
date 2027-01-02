@@ -52,7 +52,11 @@ Logika rutinitas, jurnal, statistik, dan pengeluaran mengikuti jadwal Phase 6–
 
 ## Phase 5.1 — SQLite Database Foundation (selesai)
 
-Baseline `Build main application screens` (`959aa30`). [Skema v1](DATABASE.md#skema-v1) mencakup delapan tabel lokal kosong. Pemeriksaan lokal mencakup migrasi atomik, integritas, rollback, pembukaan ulang dan regresi Phase 4. Pengguna mengonfirmasi [uji Expo Go pada Redmi Note 11](TASKS.md#uji-sqlite-android) berjalan lancar dan menyetujui penutupan Phase 5.1. Phase 5.2 belum dimulai. Profil, bahasa dan tema tetap berlaku selama sesi.
+Baseline `Build main application screens` (`959aa30`). [Skema v1](DATABASE.md#skema-v1) mencakup delapan tabel lokal kosong. Pemeriksaan lokal mencakup migrasi atomik, integritas, rollback, pembukaan ulang dan regresi Phase 4. Pengguna mengonfirmasi [uji Expo Go pada Redmi Note 11](TASKS.md#uji-sqlite-android) berjalan lancar dan menyetujui penutupan Phase 5.1.
+
+## Phase 5.2 — Database Access Layer & Local Profile Persistence (selesai)
+
+Baseline `Update vulnerable dependencies` (`1a7f587`). Profil lokal tersimpan di SQLite setelah onboarding dan saat nama diedit di Pengaturan. Pengguna mengonfirmasi [12/12 pengujian Android lulus](TASKS.md#uji-profil-tersimpan-di-android) melalui Expo Go pada Redmi Note 11 dan menyetujui penutupan Phase 5.2. Penyimpanan preferensi bahasa dan tema dijadwalkan pada tahap berikutnya.
 
 ## Persiapan rilis
 
